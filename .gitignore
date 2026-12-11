@@ -1,0 +1,5 @@
+# local design checks, screenshots and the parked design-kit files: never published
+.taste-skill/
+shots/
+.DS_Store
+node_modules/

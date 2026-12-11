@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="sq" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexa: automatizime me AI për ekipet në Maqedoninë e Veriut</title>
+<meta name="description" content="Nexa ndërton sisteme me AI që lexojnë, dëgjojnë, përgjigjen dhe raportojnë në shqip, maqedonisht dhe anglisht, që ekipi juaj të mos e bëjë më të njëjtën punë me dorë.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nexa: automatizime me AI për ekipet në Maqedoninë e Veriut">
+<meta property="og:description" content="Sisteme me AI që lexojnë, dëgjojnë, përgjigjen dhe raportojnë në shqip, maqedonisht dhe anglisht.">
+<meta property="og:image" content="https://jasinetemi0220.github.io/nexa-website/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1f10">
+<!-- <link rel="canonical" href="https://[the Nexa domain, still to come]/"> -->
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="sq" href="sq.html">
+<link rel="alternate" hreflang="mk" href="mk.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
+  --p-accent: #c6f19d; --p-accent-ink: #0f1f10; --p-action: #c6f19d; --p-action-ink: #0f1f10;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ecedec; --p-inv-ink: #0f1f10; --p-inv-muted: #606c60;
+  --p-inv-accent: #0f1f10; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1f10; --p-inv-action-ink: #ffffff;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  /* the logo mark set inline in the centred headline */
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero__window > .ui-pause:focus-visible { outline-color: #0f1f10; }
+  /* the close word: its glyphs inside its line box */
+  .close__word { line-height: 1.1; }
+  /* the statement: the line set large across the wrap */
+  #process .mo-lt__type { font-size: clamp(56px, 12.5vw, 200px); max-width: none; text-wrap: balance; }
+  #process .group > .t-lead { margin-top: var(--s-6); }
+  #process .process-label { margin-bottom: var(--s-5); }
+  @media (max-width: 639px) { #process .mo-lt__type { font-size: clamp(48px, 17vw, 84px); } }
+  .hero--centred h1 .mark { width: .74em; height: .74em; margin-right: .14em; vertical-align: -.02em; }
+
+  /* hero window: the front desk, a dark window on the lit fluted-glass frame */
+  .d-win { background: #131c14; color: #e9efe8; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); text-align: left;
+           box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #a3aea2; }
+  .d-win__bar b { color: #e9efe8; font-weight: 500; } .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #34403a; }
+  .d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+  .inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #8b968a; font-size: 13px; }
+  .inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+  .inbox .t.is-on { background: rgb(255 255 255 / .07); }
+  .inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0f1f10; }
+  .inbox .t b { font-weight: 500; color: #e9efe8; } .inbox .t time { color: #8b968a; font-size: 13px; }
+  .inbox .t span { grid-column: 2 / -1; color: #97a296; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .convo { display: grid; min-width: 0; align-content: start; }
+  .d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
+  .d-msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+  .d-msg--me { justify-self: end; background: #f2f4ef; color: #121a12; border-bottom-right-radius: 6px; }
+  .d-msg small { display: block; margin-top: 4px; font-size: 13px; opacity: .6; }
+  .d-msg--bot { max-width: 86%; background: #1f2b20; color: #e9efe8; border-bottom-left-radius: 6px; }
+  .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #97a296; }
+  .d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+  .acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #f2f4ef; color: #0f1f10; }
+  .acts span + span { background: rgb(255 255 255 / .08); color: #e9efe8; }
+  @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } .d-win__bar .sp ~ span { display: none; } .d-chat { font-size: 13px; padding: 12px 14px; } }
+
+  /* the app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .app .ui-doc { width: 100%; padding: var(--s-5) 96px var(--s-5) var(--s-5); }
+  .app .ui-doc__page { padding-right: 124px; }
+  @media (max-width: 639px) {
+    .app .ui-doc { padding: var(--s-4) var(--s-4) 0; }
+    .app .ui-doc__page { padding-right: 20px; }
+    .app .ui-doc__note { position: relative; order: -1; top: auto !important; right: auto; width: auto; min-height: 96px; margin-bottom: var(--s-3); }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* card groups: one panel height each */
+  #automations .panel { --p-h: 300px; }
+  #process .panel { --p-h: 400px; }
+  @media (max-width: 639px) { #automations .panel, #process .panel { --p-h: 168px; } }
+
+  /* Montazhi: the chat beside the vertical preview and its timeline, one light window on the lit frame */
+  .mz { margin-top: var(--s-7); }
+  .mz-win { background: #fff; color: #172117; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+            box-shadow: 0 0 0 1px rgb(15 31 16 / .1), 0 24px 60px -28px rgb(15 31 16 / .45); }
+  .mz-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(15 31 16 / .08); font-size: 13px; color: #5b665b; }
+  .mz-bar b { color: #172117; font-weight: 500; } .mz-bar .sp { flex: 1; }
+  .mz-bar .d-win__dots i { background: #dfe3dd; }
+  .mz-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 420px; }
+  .mz-chat { display: grid; gap: 10px; align-content: start; padding: 18px; border-right: 1px solid rgb(15 31 16 / .08); }
+  .mz-msg { max-width: 84%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+  .mz-msg--me { justify-self: end; background: #0f1f10; color: #f2f4ef; border-bottom-right-radius: 6px; }
+  .mz-msg--bot { background: #eef1ec; border-bottom-left-radius: 6px; }
+  .mz-msg small { display: block; margin-top: 4px; font-size: 13px; opacity: .65; }
+  .mz-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5b665b; }
+  .mz-tool::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3f7a3a; }
+  .mz-acts { display: flex; gap: 8px; } .mz-acts span { height: 30px; padding: 0 12px; border-radius: var(--r-btn); display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: var(--p-action); color: var(--p-action-ink); }
+  .mz-acts span + span { background: none; padding: 0 4px; color: #172117; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(23 33 23 / .35); }
+  .mz-preview { display: grid; gap: 12px; align-content: start; justify-items: center; padding: 18px; background: #f6f7f5; }
+  .mz-phone { position: relative; width: 168px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #d9ded7; box-shadow: 0 0 0 1px rgb(15 31 16 / .1); }
+  .mz-phone img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; display: block; }
+  .mz-sub { position: absolute; left: 10px; right: 10px; bottom: 18px; padding: 6px 8px; border-radius: 6px; background: #0f1f10; color: #fff; font-size: 13px; line-height: 1.3; text-align: center; }
+  .mz-time { width: 100%; display: grid; gap: 6px; font: 400 13px/1 var(--font-mono); color: #5b665b; }
+  .mz-track { position: relative; height: 18px; border-radius: 5px; background: #e6eae4; }
+  .mz-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: #b9c4b6; }
+  .mz-track i.is-new { background: #3f7a3a; }
+  .mz-ruler { display: flex; justify-content: space-between; }
+  @media (max-width: 1023px) { .mz-body { grid-template-columns: minmax(0, 1fr) 240px; } .mz-phone { width: 140px; } }
+  @media (max-width: 639px) {
+    .mz-body { grid-template-columns: 1fr; } .mz-preview { display: none; } .mz-chat { border-right: 0; padding: 14px; }
+    .mz-bar .sp ~ span { display: none; }
+  }
+
+  /* Montazhi's second screen: what it does beside the pilot's figures */
+  .mz-feats { display: grid; gap: var(--s-5); align-content: start; }
+  .mz-feats p { margin: 0; max-width: 44ch; }
+  .mz-feats b { display: block; margin-bottom: var(--s-1); font-weight: 500; font-size: 20px; line-height: 1.3; }
+  .mz-figures { display: grid; gap: var(--s-6); align-content: start; }
+  .mz-figures p { margin: 0; }
+  .mz-figures .t-stat { font-size: clamp(48px, 6.5vw, 104px); line-height: 1; letter-spacing: -0.03em; }
+  .mz-figures .t-small { margin-top: var(--s-2); }
+  @media (max-width: 639px) { .mz-figures { gap: var(--s-5); } }
+
+  /* the audit form on its own surface */
+
+  /* the guardrails diagram fills its split frame */
+  #guardrails .panel { --p-h: 600px; }
+  #audit .panel { --p-h: 400px; }
+  #audit .ui-doc__note { top: auto !important; bottom: 144px; }
+  @media (max-width: 639px) {
+    #audit .panel { --p-h: 390px; }
+    #audit .ui-doc { padding-right: 0; }
+    #audit .ui-doc__note { position: relative; order: -1; top: auto !important; bottom: auto; right: auto; width: auto; min-height: 96px; margin-bottom: var(--s-3); }
+    .mz-figures { margin-top: var(--s-6); }
+    .mz-figures .t-stat { font-size: 28px; }
+  }
+  @media (max-width: 639px) { #guardrails .panel { --p-h: 360px; } }
+  .guard-facts li { text-wrap: pretty; }
+  .guard-facts { display: grid; gap: var(--s-3); margin: 0; padding: var(--s-3) 0 0; list-style: none; }
+  .guard-facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+</style>
+<style>.cta-short { display: none; } @media (max-width: 479px) { .nav__actions .cta-long { display: none; } .nav__actions .cta-short { display: inline; } }</style>
+</head>
+<body>
+<!-- type: software (an AI automation studio selling its own systems)
+     deal: hero centred, nav centre (dealt nav-cards, re-dealt: no photographs for its picture cards), close word,
+     footer dark, rhythm dark-band (Montazhi on the inverse ground), buttons solid, mark stack,
+     palette forest-pale-lime, type familjen, ground sage
+     effect: fluted-glass in the hero window; card grounds: silk-folds (automations)
+     moments: liquid-type (#process, the statement headline over the steps), counter-rolls (#montazhi, the pilot's figures, last row)
+     diagrams: lanes-free approval in #guardrails -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Kalo te përmbajtja</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Nexa</a>
+    <nav class="nav__links" aria-label="Kryesore">
+      <div class="nav__item">
+        <a class="nav__link" href="#portalx">Projektet <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Sistemet tona</p>
+              <a href="#portalx">Portal X<span>Lexon lajmet e mbrëmjes në TV</span></a>
+              <a href="#montazhi">Montazhi<span>Monton video lajmesh përmes bisedës</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Për ekipin tuaj</p>
+              <a href="#automations">Automatizimet<span>Fatura, tendera, raporte, përgjigje</span></a>
+              <a href="#guardrails">Kufijtë<span>Buxheti, miratimi, njoftimet</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#automations">Automatizimet</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Procesi</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Pyetjet</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="index.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="nav__link" href="mk.html" hreflang="mk" lang="mk" title="Македонски">MK</a>
+      <a class="btn btn--primary" href="#audit"><span class="cta-long">Rezervoni një analizë të kohës</span><span class="cta-short">Rezervoni analizën</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menyja">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#montazhi"><span>Montazhi, redaktori ynë i videove, është në fazë pilot</span><span class="muted">Shikojeni si punon</span></a>
+        <h1 id="hero-h" aria-label="Nexa automatizon punën që e përsëritni"><span class="mark" data-mark="stack" aria-hidden="true"></span>Nexa automatizon punën që e përsëritni</h1>
+        <p class="hero__lead">Ndërtojmë sisteme me AI që lexojnë, dëgjojnë, përgjigjen dhe raportojnë për ekipin tuaj, në shqip, maqedonisht dhe anglisht. Portal X tashmë ndjek gjashtë kanale televizive çdo mbrëmje.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#audit">Rezervoni një analizë të kohës</a><a class="btn btn--secondary" href="#portalx">Shikoni Portal X</a></div>
+      </div>
+      <div class="hero__window" data-fx="fluted-glass" data-fx-seed="7" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' role="img" aria-label="Nexa po shkruan një përgjigje në shqip në WhatsApp në 21:47: dy termine të lira nesër, në pritje të Dërgo ose Ndrysho">
+        <div class="ly-piece d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Arta K.</b> · WhatsApp</span><span class="sp"></span><span>Klinikë dentare · recepsioni</span></div>
+          <div class="d-win__body">
+            <div class="inbox">
+              <div class="q">Kërko mesazhe</div>
+              <div class="t is-on"><i style="background:#c6f19d">AK</i><b>Arta K.</b><time>21:47</time><span>A keni termin të lirë nesër…</span></div>
+              <div class="t"><i style="background:#f3c98b">МТ</i><b>Марко Т.</b><time>21:31</time><span>Колку чини белење на заби?</span></div>
+              <div class="t"><i style="background:#a9c4f0">ED</i><b>Elena D.</b><time>21:12</time><span>U përgjigj Nexa · rezervuar të premten 09:00</span></div>
+            </div>
+            <div class="convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me">Përshëndetje, a keni termin të lirë nesër për pastrimin e dhëmbëve?<small>21:47</small></div>
+                <div class="d-tool" data-step>Lexoi kalendarin e nesërm: 2 termine të lira</div>
+                <div class="d-msg d-msg--bot" data-step>Po, nesër kemi termine të lira në 10:30 dhe në 16:00. Cilin orar dëshironi?<small>Skicë · shqip</small></div>
+                <div class="acts" data-step><span>Dërgo</span><span>Ndrysho</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="portalx" aria-labelledby="portalx-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="portalx-h" class="span-5">Portal X lexon lajmet e mbrëmjes</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Çdo mbrëmje merr lajmet qendrore të gjashtë kanaleve televizive, shkruan çdo fjalë, përkthen mes shqipes dhe maqedonishtes dhe e ka përmbledhjen gati në 06:30.</p>
+          <a class="link" href="#automations">Shikoni çfarë tjetër ndërtojmë</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Përmbledhja e mëngjesit në Portal X: lajmet e ditës me numrin e kanaleve që i raportuan, pranë lajmit të hapur, ku shënohet një fakt që dy kanale e raportojnë ndryshe" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="E re" data-work="Po lexohet" data-done="Në përmbledhje">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Portal X <i>/</i> <b>Sot</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Kërko</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Sot<em>12</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="8" rx="1.5"/><path d="M6 13.5h4"/></svg>Kanalet<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Portalet</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13V8M8 13V3M13 13v-7"/></svg>Analiza</span>
+                <span class="ui-win__label">Gjuhët</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Shqip</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Македонски</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Lajmi</span><span>Burimet</span><span>Statusi</span><span>E para</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">5</span><span class="ui-win__who">Bora mbyll rrugën e Mavrovës</span><span class="ui-win__sub">5 nga 6 kanale · 4 portale</span><span class="ui-win__st is-you" data-st>Faktet ndryshojnë</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">6</span><span class="ui-win__who">Paralajmërim për ndotjen e ajrit</span><span class="ui-win__sub">6 nga 6 kanale · 7 portale</span><span class="ui-win__st" data-st>E re</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">4</span><span class="ui-win__who">Çmimet e karburanteve nga e marta</span><span class="ui-win__sub">4 nga 6 kanale · 3 portale</span><span class="ui-win__st" data-st>E re</span><span class="ui-win__age">19:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">3</span><span class="ui-win__who">Hapet reparti i ri i fëmijëve</span><span class="ui-win__sub">3 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">4</span><span class="ui-win__who">Datat e provimeve për shkollat e mesme</span><span class="ui-win__sub">4 nga 6 kanale · 2 portale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">2</span><span class="ui-win__who">Kombëtarja shpall listën e lojtarëve</span><span class="ui-win__sub">2 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">4</span><span class="ui-win__who">Hapet tregu i Vitit të Ri</span><span class="ui-win__sub">4 nga 6 kanale · 2 portale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">3</span><span class="ui-win__who">Orari i trenave për festat</span><span class="ui-win__sub">3 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">2</span><span class="ui-win__who">Punime në ujësjellës te unaza</span><span class="ui-win__sub">2 nga 6 kanale · 1 portal</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:00</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Përmbledhja e mëngjesit · e enjte 06:30 · SQ dhe MK</div>
+              <div class="ui-doc__title">1. Bora mbyll rrugën e Mavrovës</div>
+              <div class="ui-doc__text">Ekipet rrugore e mbyllën gjatë natës rrugën mbi liqen pas <mark class="ui-doc__mark is-on">40 cm borë</mark>. Shoferëve u kërkohet të presin deri në mëngjes.</div>
+              <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="Përsëritje" data-msg="I njëjti raport si në edicionin e 15:30, prandaj nuk përkthehet dy herë." data-where="Lajmet e mbrëmjes, 18:30">Borëpastruesit punojnë gjithë natën</mark> dhe shërbimi rrugor pret që rruga të hapet deri në 10:00.</div>
+              <div class="ui-doc__text">Shkollat e zonës fillojnë një orë më vonë të premten.</div>
+              <div class="ui-doc__text">E raportuan 5 nga 6 kanale dhe 4 portale. Çdo raport hapet në minutën kur fillon.</div>
+              <div class="ui-doc__text">2. Paralajmërim për ndotjen e ajrit në Shkup dhe Tetovë, me këshilla për shkollat dhe punën në natyrë.</div>
+              <div class="ui-doc__text">3. Çmimet e karburanteve ndryshojnë të martën pas vendimit javor të rregullatorit.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Faktet ndryshojnë</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Dy kanale thonë 40 cm borë; njëri thotë 25 cm.</div>
+              <div class="ui-doc__where" data-doc-where>Lajmet e mbrëmjes, 18:30 dhe 19:30</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="automations" aria-labelledby="automations-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="automations-h">Automatizimet që ndërtojmë. <span class="muted">Secili merr përsipër një detyrë që dikush në ekipin tuaj e bën me dorë çdo ditë.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>AI i fut faturat në kontabilitetin tuaj</h3>
+            <p>Përcillni një PDF ose një foto nga telefoni. Furnitori, data, shuma dhe TVSH-ja përfundojnë në Excel ose në programin tuaj të kontabilitetit.</p>
+            <div class="panel" data-fx="silk-folds" data-fx-seed="31" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
+              <div class="stage stage--fade-br"><div class="at-corner wide" style="--w:680px;--ax:40px;--ay:48px" data-ui-loop>
+                <div class="ui ui-files" data-ui="files" data-reading="Po lexohet fatura {n} nga {total}">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 fatura të regjistruara</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt=""></span><span class="ui-file__name">Fatura 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt=""></span><span class="ui-file__name">Faturë karburanti</span><span class="ui-file__kind">Foto nga WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt=""></span><span class="ui-file__name">Fatura e telefonit, nëntor</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt=""></span><span class="ui-file__name">Qiraja e zyrës, dhjetor.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt=""></span><span class="ui-file__name">Toner printeri</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt=""></span><span class="ui-file__name">Libri kontabël 2026.xlsx</span><span class="ui-file__kind">Excel, u shtuan 6 rreshta</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>U përgjigjet klientëve natën</h3>
+            <p>Mesazhet në WhatsApp, Viber ose Instagram marrin përgjigje në gjuhën e vetë klientit.</p>
+            <div class="panel" data-fx="silk-folds" data-fx-seed="32" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#7f9fbd"}' data-fx-params='{"tone":1}'>
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Nexa · Viber</div><span class="ui-chat__online">Në linjë</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Sot, 23:08</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Дали работите во сабота?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__answer">Да, во сабота работиме <b>од 9 до 14 часот</b>. Да ви закажам термин?</span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Orari i punës</span></span>
+                      </span>
+                    </div>
+                    <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Да, во 10.</span></div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Shkruani një mesazh</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3>Gjen tendera për ekipin tuaj</h3>
+          <p>Çdo mëngjes lexon tenderat e rinj publikë dhe ju dërgon ata të fushës suaj.</p>
+          <div class="panel" data-fx="silk-folds" data-fx-seed="33" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:max(24px, 100% - 270px);--ay-sm:24px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Tender i ri: mobilie zyre<time>07:00</time></span><span class="ui-note__body">Komuna, 3 lote, afati 22 dhj.</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Hap</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">IT</span><span class="ui-note__text"><span class="ui-note__title">Tender i ri: mbështetje IT<time>07:00</time></span><span class="ui-note__body">Spital publik, 1 lot, afati 29 dhj.</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">41 tendera të rinj të lexuar<time>07:00</time></span><span class="ui-note__body">2 përputhen me fushën tuaj</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3>Dërgon shifrat e djeshme në 07:00</h3>
+          <p>Shitjet, rezervimet dhe shpenzimet për reklama nga aplikacionet tuaja, në një mesazh para se të fillojë dita.</p>
+          <div class="panel" data-fx="silk-folds" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:max(24px, 100% - 330px)">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="164" data-to="184" data-suffix=".300 den">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top"><span class="ui-stat__label">Shitjet dje</span><span class="ui-stat__range">E mërkurë<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>184.300 den</span>
+                    <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>12%</span>
+                    <span class="ui-stat__sub">kundrejt së mërkurës së kaluar</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0" y="58" width="21" height="62"/><rect rx="3" x="29" y="49" width="21" height="71"/><rect rx="3" x="58" y="63" width="21" height="57"/><rect rx="3" x="87" y="44" width="21" height="76"/><rect rx="3" x="116" y="52" width="21" height="68"/><rect rx="3" x="145" y="70" width="21" height="50"/><rect rx="3" x="174" y="47" width="21" height="73"/><rect rx="3" x="204" y="41" width="21" height="79"/><rect rx="3" x="233" y="55" width="21" height="65"/><rect rx="3" x="262" y="38" width="21" height="82"/><rect rx="3" x="291" y="46" width="21" height="74"/><rect rx="3" x="320" y="35" width="21" height="85"/><rect rx="3" x="349" y="42" width="21" height="78"/><rect rx="3" x="379" y="28" width="21" height="92"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>1 dhj.</span><span>7 dhj.</span><span>Dje</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3>U përgjigjet pyetjeve të ekipit nga dokumentet</h3>
+          <p>Punonjësit pyesin me fjalët e tyre dhe marrin paragrafin nga kontrata ose rregullorja e duhur.</p>
+          <div class="panel" data-fx="silk-folds" data-fx-seed="35" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#7f9fbd"}' data-fx-params='{"tone":1}'>
+            <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field">
+                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <span class="ui-search__q"><span data-search-q>ditë pushimi pas 5 vitesh</span><i class="ui-search__caret"></i></span>
+                  <kbd class="ui-search__kbd">Ctrl K</kbd>
+                </div>
+                <div class="ui-search__group">Dokumentet</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Rregullorja e <b>pushimeve</b>, neni 3: 24 <b>ditë</b></span><span class="ui-search__m">PDF</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Kontrata e punës, neni për <b>pushimin</b></span><span class="ui-search__m">Word</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Re: Plani i <b>pushimeve</b> për janar</span><span class="ui-search__m">Email</span></li>
+                </ul>
+                <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> për të lëvizur</span><span><kbd>Enter</kbd> për të hapur</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="process" data-moment="liquid-type" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="group">
+        <h2 id="process-h" class="mo-lt__type">Ekipi juaj i rifiton orët</h2>
+        <p class="t-lead measure">E masim kohën e çdo detyre para se ta automatizojmë dhe sërish pas, që t’i shihni orët e kursyera në shifrat tuaja.</p>
+      </div>
+      <div class="group">
+        <p class="t-label process-label">Automatizimi i parë në 3 hapa</p>
+        <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Matja e kohës së punës</h3>
+          <p>Ulemi me ekipin tuaj dhe rendisim çdo detyrë që përsërisin, me orët që u merr në javë.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:max(24px, 50% - 150px);--ay-sm:24px" data-ui-loop>
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Analiza e kohës · recepsioni</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 nga 5 të matura</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Përgjigje në Instagram dhe Viber, 9 orë</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Faturat në Excel, 6 orë</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pyetje për çmimoren, 4 orë</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Kujtesa për takimet, 3 orë</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Raporti i shitjeve të hënën, 2 orë</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Prova me shembuj të vërtetë</h3>
+          <p>Fillimisht punon me mesazhet ose skedarët e muajit të kaluar. Ju vendosni çfarë mund të bëjë vetë.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:max(24px, 50% - 150px);--ay-sm:24px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Çfarë mund të bëjë vetë</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 nga 4 aktive</div></div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Përgjigju pyetjeve për rezervime</span><span class="ui-tg__sub">Nga kalendari dhe çmimorja juaj</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Përgjigju pyetjeve për rezervime" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Rezervo një termin të lirë</span><span class="ui-tg__sub">Konfirmon me mesazh</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Rezervo një termin të lirë" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Jep zbritje</span><span class="ui-tg__sub">Pyet fillimisht një person</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Jep zbritje" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Përgjigju në gjuhën e klientit</span><span class="ui-tg__sub">Shqip, maqedonisht, anglisht</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Përgjigju në gjuhën e klientit" tabindex="-1"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Lidhja me aplikacionet tuaja</h3>
+          <p>Përgjigjet në WhatsApp ose Viber dhe shkruan në Google Sheets, aplikacione që ekipi juaj tashmë i përdor.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:max(24px, 50% - 150px);--ay-sm:24px">
+              <div class="ui ui-panel ui-apps" data-ui="integrations">
+                <div class="ui-head"><div class="ui-title">Ku punon</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 të lidhura</div></div>
+                <ul class="ui-apps__list">
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">U përgjigjet mesazheve të klientëve</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Dërgon kujtesa për takimet</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Shkruan shifrat ditore</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ju njofton për çdo ekzekutim</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 ground-inverse" id="montazhi" aria-labelledby="montazhi-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 id="montazhi-h" class="span-5">Montazhi monton video lajmesh përmes bisedës</h2>
+          <p class="t-lead span-6 start-7">Gazetari zgjedh dosjen e lajmit dhe shkruan çfarë dëshiron. Montazhi, fotot dhe titrat ndryshojnë me çdo përgjigje.</p>
+        </div>
+        <div class="mz" data-visual role="img" aria-label="Montazhi: një gazetar kërkon që fotoja e borës të shfaqet nga 00:14 deri në 00:20; plani përditësohet pa thirrje AI dhe pamja vertikale e tregon foton me titrin e saj">
+              <div class="mz-win ui ui-montazhi" aria-hidden="true">
+                <div class="mz-bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Montazhi / <b>Borë në rrugën e Mavrovës</b></span><span class="sp"></span><span>Plani v4 · 1080 × 1920</span></div>
+                <div class="mz-body">
+                  <div class="mz-chat" data-ly-steps="900">
+                    <div class="mz-msg mz-msg--me">Fillo me borëpastruesin dhe hiqi tetë sekondat e para.<small>17:49</small></div>
+                    <div class="mz-msg mz-msg--bot">U bë. Videoja tani fillon me borëpastruesin dhe zgjat 2:05.</div>
+                    <div class="mz-msg mz-msg--me">Vendose foton e borës te 00:14–00:20 dhe lëri titrat siç janë.<small>17:52</small></div>
+                    <div class="mz-tool" data-step>Ndryshim i saktë, i bërë pa thirrje AI</div>
+                    <div class="mz-msg mz-msg--bot" data-step>U bë. Fotoja shfaqet 00:14–00:20 dhe titrat mbeten siç u thanë. Plani v4 është gati për miratimin tuaj.</div>
+                    <div class="mz-acts" data-step><span>Mirato</span><span>Zhbëj</span></div>
+                  </div>
+                  <div class="mz-preview">
+                    <div class="mz-phone"><img src="assets/img/photo-f96566969-500.jpg" srcset="assets/img/photo-f96566969-500.jpg 500w, assets/img/photo-f96566969-960.jpg 960w" sizes="170px" width="500" height="375" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="a road under fresh snow between trees"><span class="mz-sub">Borëpastruesit punojnë gjithë natën</span></div>
+                    <div class="mz-time">
+                      <div class="mz-track"><i style="left:0;width:100%"></i></div>
+                      <div class="mz-track"><i class="is-new" style="left:46%;width:20%"></i></div>
+                      <div class="mz-track"><i style="left:4%;width:38%"></i><i style="left:70%;width:26%"></i></div>
+                      <div class="mz-ruler"><span>00:00</span><span>00:15</span><span>00:30</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="mz-feats span-5">
+            <p><b>Titra nga e folura</b> Çdo titër vjen nga ajo që u tha para kamerës.</p>
+            <p><b>Kode kohore të sakta</b> „00:14–00:20“ zhvendos një foto dhe pjesën tjetër të montazhit e lë siç është.</p>
+            <p><b>Miratimi nga gazetari</b> Vetëm gazetari që e bëri videon mund ta miratojë.</p>
+            <p><b>Eksport vertikal në 1080 × 1920</b> H.264 me zë stereo, i ruajtur aty ku zgjedh gazetari.</p>
+          </div>
+          <div class="mz-figures span-6 start-7" data-moment="counter-rolls">
+          <div><p class="t-stat">55 s</p><p class="t-small">nga skedarët e përgatitur te plani i parë i montazhit, në pilotin e dhjetorit</p></div>
+          <div><p class="t-stat">23 s</p><p class="t-small">për të eksportuar një video dyminutëshe në laptopin e gazetarit</p></div>
+          <div><p class="t-stat">4 GB</p><p class="t-small">materiali origjinal i kamerës, që nuk u largua kurrë nga laptopi</p></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Pyetjet</h2>
+          <p class="t-lead">Çfarë na pyesin pronarët para automatizimit të parë.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Sa kushton një automatizim?</h3><p>Varet nga detyra. Çmimin e merrni pas analizës së kohës, para se të fillojë çdo punë.</p></div>
+          <div class="faq__item"><h3>A i duhet Nexa-s një person për IT nga ana jonë?</h3><p>Jo. Ne e vendosim, e ndjekim dhe e rregullojmë. Ekipi juaj vazhdon me aplikacionet që përdor tashmë.</p></div>
+          <div class="faq__item"><h3>A punon në shqip dhe maqedonisht?</h3><p>Po, edhe në anglisht, me shkrim dhe me zë. Teksti në maqedonisht kontrollohet që të mbetet në maqedonishten standarde.</p></div>
+          <div class="faq__item"><h3>Ku i mban Nexa të dhënat tona?</h3><p>Aty ku zgjidhni ju: në kompjuterin ose serverin tuaj, ose në një server që e mbajmë ne në Evropë.</p></div>
+          <div class="faq__item"><h3>Po nëse AI gabon?</h3><p>Kur nuk është i sigurt, pyet një person. Ju vendosni cilat përgjigje presin miratimin tuaj.</p></div>
+          <div class="faq__item"><h3>A mund të fillojmë me një automatizim?</h3><p>Po. Çdo sistem fillon me një detyrë dhe zgjerohet vetëm kur ajo shpërblehet.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guardrails" aria-labelledby="guardrails-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="guardrails-h">Çdo sistem i Nexa ka kufij që i vendosni ju</h2>
+          <p class="t-lead">Një sistem që punon çdo ditë ka nevojë për buxhet, për një person përgjegjës dhe për një kontroll që ende punon.</p>
+          <ul class="guard-facts">
+            <li>Një buxhet mujor për AI. Kur arrin kufirin, ndalon dhe ju njofton.</li>
+            <li>Një kontroll çdo 5 minuta dhe një njoftim në Telegram nëse ndalon.</li>
+            <li>Një kopje e të dhënave çdo natë, e ruajtur për 14 ditë.</li>
+          </ul>
+          <a class="link" href="#faq">Lexoni pyetjet</a>
+        </div>
+        <div class="span-6 start-7"><div class="panel guard-panel">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:48px;--ay-sm:24px">
+            <div class="ui ui-notify" data-ui="notify">
+              <ul class="ui-notify__list" data-notify-list>
+                <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">U arrit buxheti mujor për AI<time>14:02</time></span><span class="ui-note__body">30 nga 30 €, në pauzë derisa ta rrisni</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Rrite</span></li>
+                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Kontrolli kaloi<time>14:00</time></span><span class="ui-note__body">Përgjigjja e fundit u dërgua 2 minuta më parë</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Pret miratimin tuaj<time>13:48</time></span><span class="ui-note__body">Një klient kërkon 10% zbritje për një pastrim</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10v8H3z"/><path d="M5.5 4.5V3h5v1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Kopja e natës u ruajt<time>03:30</time></span><span class="ui-note__body">Ruhen kopjet e 14 ditëve të fundit</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M12.5 8a4.5 4.5 0 1 1-1.3-3.2"/><path d="M12.5 3v2.5H10"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Punon sërish<time>02:15</time></span><span class="ui-note__body">U ndal në 02:10, u dërgua njoftim në Telegram</span></span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audit" aria-labelledby="audit-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="audit-h">Rezervoni një analizë të kohës</h2>
+          <p class="t-lead">Na tregoni detyrën që ekipi juaj e përsërit më shumë. Ju përgjigjemi me email se çfarë do të automatizonim së pari.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:460px;--ax:24px;--ay:32px;--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-doc" data-ui="doc">
+                <article class="ui-doc__page">
+                  <div class="ui-doc__label">Analiza e kohës · zyrë kontabiliteti · përgjigjja jonë</div>
+                  <div class="ui-doc__title">Çfarë do të automatizonim së pari</div>
+                  <div class="ui-doc__text">1. <mark class="ui-doc__mark is-on">Faturat në kontabilitet</mark>, sot 11 orë në javë me dorë.</div>
+                  <div class="ui-doc__text">2. <mark class="ui-doc__mark" data-kind="E dyta" data-msg="Kujtesa për klientët për dokumentet që mungojnë, të dërguara nga emaili juaj." data-where="Sot 5 orë në javë">Kujtesat për dokumentet që mungojnë</mark>, 5 orë në javë.</div>
+                  <div class="ui-doc__text">3. Një përmbledhje mujore e TVSH-së për çdo klient, 4 orë në javë.</div>
+                </article>
+                <aside class="ui-doc__note ui-panel is-on">
+                  <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Automatizimi i parë</span></div>
+                  <div class="ui-doc__msg" data-doc-msg>Merr përsipër 11 nga 20 orët. Çmimin e merrni para se të fillojë çdo punë.</div>
+                  <div class="ui-doc__where" data-doc-where>Matur gjatë dy javëve</div>
+                </aside>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="span-6 start-7 form-panel">
+          <form class="form" action="mailto:hello@nexa.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Kërkesa juaj për analizën e kohës u mor. Ju përgjigjemi me email." data-sending="Po dërgohet" data-fix="Plotësoni fushat e shënuara: {n}." data-failed="Nuk u dërgua: lidhja dështoi. Teksti juaj është ende këtu; provoni sërish." novalidate>
+            <div class="field"><label for="f-name">Emri</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Shkruani emrin tuaj.</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Shkruani një adresë emaili me @, si emri@kompania.mk.</p></div>
+            <div class="field field--full"><label for="f-company">Kompania</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="f-company-err">
+              <p class="field__error" id="f-company-err" hidden>Shkruani emrin e kompanisë ose të ekipit.</p></div>
+            <div class="field field--full"><label for="f-task">Detyra që përsërisni</label>
+              <textarea id="f-task" name="task" rows="4" required aria-describedby="f-task-err"></textarea>
+              <p class="field__error" id="f-task-err" hidden>Përshkruajeni detyrën me një ose dy fjali.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Rezervoni një analizë të kohës</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small muted">Përgjigjemi në shqip, maqedonisht ose anglisht.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Filloni me detyrën që e përsëritni më shumë</h2><p class="t-lead">Një detyrë, e matur bashkë me ekipin tuaj, pastaj ia dorëzojmë makinës.</p></div>
+        <a class="btn btn--primary" href="#audit">Rezervoni një analizë të kohës<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Nexa</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Nexa</a>
+          <p class="footer__lede">Sisteme me AI që e bëjnë punën e përsëritur.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Projektet</h3><ul><li><a href="#portalx">Portal X</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Automatizimet</h3><ul><li><a href="#automations">Automatizimet</a></li><li><a href="#process">Procesi</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kufijtë</h3><ul><li><a href="#guardrails">Kufijtë</a></li><li><a href="#faq">Pyetjet</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Gjuha</h3><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="mk.html" hreflang="mk" lang="mk">Македонски</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nexa &nbsp; <a href="privacy.html">Privatësia</a></span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotografi nga Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>(()=>{const L={'Pause animation':'Ndal animacionin','Play animation':'Luaj animacionin'};const f=b=>{const a=b.getAttribute('aria-label');if(L[a]){b.setAttribute('aria-label',L[a]);b.title=L[a];}};new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.classList&&m.target.classList.contains('loop-pause'))f(m.target);}else for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList.contains('loop-pause'))f(n);n.querySelectorAll('.loop-pause').forEach(f);}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});})();</script>
+</body>
+</html>

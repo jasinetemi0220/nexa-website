@@ -1,0 +1,59 @@
+// Builds sq.html and mk.html from index.html.
+//   node i18n/build.mjs
+// Each i18n/<lang>.json holds:
+//   "html": [[englishHtml, translatedHtml], ...]  raw replacements, applied first (links, markup with inline tags)
+//   "text": { "English text": "translation", ... }  whole text nodes and translatable attributes
+//   "head": [[englishHtml, translatedHtml], ...]  optional raw replacements in <head> (fonts)
+// The script fails on an html pair that matches nothing, and lists every English string left untranslated
+// that is not on the KEEP list (names, numbers and the sample messages that stay in their own language).
+import fs from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const src = fs.readFileSync(new URL('index.html', root), 'utf8');
+const strings = JSON.parse(fs.readFileSync(new URL('strings.json', import.meta.url), 'utf8'));
+const ATTRS = ['aria-label', 'title', 'alt', 'placeholder', 'data-open', 'data-work', 'data-done', 'data-reading', 'data-kind', 'data-msg', 'data-where', 'data-sent', 'content'];
+const KEEP = new Set(['Nexa', 'Portal X', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 'AK', 'МТ', 'Марко Т.', 'ED', 'Elena D.', 'IT', 'PDF', 'Word',
+  'A keni termin të lirë nesër…', 'Колку чини белење на заби?', 'Përshëndetje, a keni termin të lirë nesër për pastrimin e dhëmbëve?',
+  'Po, nesër kemi termine të lira në 10:30 dhe në 16:00. Cilin orar dëshironi?', 'Shqip', 'Македонски', 'Nexa · Viber', 'Дали работите во сабота?',
+  'Да, во сабота работиме', 'од 9 до 14 часот', '. Да ви закажам термин?', 'Да, во 10.', 'Ctrl K', 'Enter', '&uarr;', '&darr;', 'WhatsApp', 'Viber',
+  'Google Sheets', 'Telegram', 'Re:', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf']);
+
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+
+function build(lang) {
+  const dict = JSON.parse(fs.readFileSync(new URL(`${lang}.json`, import.meta.url), 'utf8'));
+  let h = src.replace('<html lang="en"', `<html lang="${lang}"`);
+  for (const [a, b] of [...(dict.head || []), ...(dict.html || [])]) {
+    if (!h.includes(a)) throw new Error(`${lang}: html pair matches nothing: ${a.slice(0, 80)}`);
+    h = h.split(a).join(b);
+  }
+  const T = dict.text;
+  const used = new Set();
+  // text nodes, outside <style>, <script> and comments
+  const parts = h.split(/(<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>)/);
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (!p || p.startsWith('<')) {
+      // a tag: translate its attributes
+      if (p && /^<[a-zA-Z]/.test(p)) parts[i] = p.replace(/(\s)([a-z-]+)="([^"]*)"/g, (m, sp, name, val) => {
+        if (!ATTRS.includes(name) || !(val in T)) return m;
+        used.add(val); return `${sp}${name}="${T[val].replace(/"/g, '&quot;')}"`;
+      });
+      continue;
+    }
+    const key = norm(p);
+    if (key && key in T) {
+      used.add(key);
+      const lead = p.match(/^\s*/)[0], tail = p.match(/\s*$/)[0];
+      parts[i] = lead + T[key] + tail;
+    }
+  }
+  h = parts.join('');
+  // the <title> element
+  h = h.replace(/<title>([^<]*)<\/title>/, (m, t) => (t in T ? (used.add(t), `<title>${T[t]}</title>`) : m));
+  const missing = strings.filter((s) => !KEEP.has(s) && !(s in T) && h.includes(s));
+  fs.writeFileSync(new URL(`${lang}.html`, root), h);
+  console.log(`${lang}.html: ${used.size} strings translated${missing.length ? `; still English: ${missing.map((s) => JSON.stringify(s)).join(', ')}` : '; nothing left in English'}`);
+}
+
+for (const lang of process.argv.slice(2).length ? process.argv.slice(2) : ['sq', 'mk']) build(lang);

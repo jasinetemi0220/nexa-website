@@ -1,0 +1,34 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f165948179.jpg",
+   "files": [
+    "photo-f165948179-500.jpg",
+    "photo-f165948179-960.jpg",
+    "photo-f165948179.jpg"
+   ],
+   "id": "f165948179",
+   "alt": "Big Drift Snowplow 2022 (52195648437)",
+   "by": "GlacierNPS",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Big_Drift_Snowplow_2022_(52195648437).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f96566969-960.jpg",
+   "files": [
+    "photo-f96566969-500.jpg",
+    "photo-f96566969-960.jpg"
+   ],
+   "id": "f96566969",
+   "alt": "Newfound Gap Road covered in snow, 1 29 2019--NPS photo (46036060775)",
+   "by": "Great Smoky Mountains National Park from Gatlinburg, TN",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Newfound_Gap_Road_covered_in_snow,_1_29_2019--NPS_photo_(46036060775).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
