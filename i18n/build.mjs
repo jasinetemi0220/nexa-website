@@ -12,7 +12,7 @@ const root = new URL('../', import.meta.url);
 const src = fs.readFileSync(new URL('index.html', root), 'utf8');
 const strings = JSON.parse(fs.readFileSync(new URL('strings.json', import.meta.url), 'utf8'));
 const ATTRS = ['aria-label', 'title', 'alt', 'placeholder', 'data-open', 'data-work', 'data-done', 'data-reading', 'data-kind', 'data-msg', 'data-where', 'data-sent', 'content'];
-const KEEP = new Set(['Nexa', 'Portal X', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 'AK', 'МТ', 'Марко Т.', 'ED', 'Elena D.', 'IT', 'PDF', 'Word',
+const KEEP = new Set(['Nexa', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 'AK', 'МТ', 'Марко Т.', 'ED', 'Elena D.', 'IT', 'PDF', 'Word',
   'A keni termin të lirë nesër…', 'Колку чини белење на заби?', 'Përshëndetje, a keni termin të lirë nesër për pastrimin e dhëmbëve?',
   'Po, nesër kemi termine të lira në 10:30 dhe në 16:00. Cilin orar dëshironi?', 'Shqip', 'Македонски', 'Nexa · Viber', 'Дали работите во сабота?',
   'Да, во сабота работиме', 'од 9 до 14 часот', '. Да ви закажам термин?', 'Да, во 10.', 'Ctrl K', 'Enter', '&uarr;', '&darr;', 'WhatsApp', 'Viber',

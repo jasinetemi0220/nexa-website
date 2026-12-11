@@ -59,8 +59,6 @@
   "Montazhi, our reel editor, is in pilot": "Montazhi, redaktori ynë i videove, është në fazë pilot",
   "See it work": "Shikojeni si punon",
   "Nexa automates your repetitive work": "Nexa automatizon punën që e përsëritni",
-  "We build AI systems that read, listen, answer and report for your team, in Albanian, Macedonian and English. Portal X already watches six TV channels every night.": "Ndërtojmë sisteme me AI që lexojnë, dëgjojnë, përgjigjen dhe raportojnë për ekipin tuaj, në shqip, maqedonisht dhe anglisht. Portal X tashmë ndjek gjashtë kanale televizive çdo mbrëmje.",
-  "See Portal X": "Shikoni Portal X",
   "Dental clinic · front desk": "Klinikë dentare · recepsioni",
   "Search messages": "Kërko mesazhe",
   "Answered by Nexa · booked Friday 09:00": "U përgjigj Nexa · rezervuar të premten 09:00",
@@ -69,10 +67,8 @@
   "Send": "Dërgo",
   "Edit": "Ndrysho",
   "Nexa drafting an Albanian reply on WhatsApp at 21:47: two free appointments tomorrow, waiting for Send or Edit": "Nexa po shkruan një përgjigje në shqip në WhatsApp në 21:47: dy termine të lira nesër, në pritje të Dërgo ose Ndrysho",
-  "Portal X reads the evening news": "Portal X lexon lajmet e mbrëmjes",
   "Every evening it takes the central news of six TV channels, writes out every word, translates between Albanian and Macedonian and has the briefing ready at 06:30.": "Çdo mbrëmje merr lajmet qendrore të gjashtë kanaleve televizive, shkruan çdo fjalë, përkthen mes shqipes dhe maqedonishtes dhe e ka përmbledhjen gati në 06:30.",
   "See what else we build": "Shikoni çfarë tjetër ndërtojmë",
-  "Portal X morning briefing: the day's stories with how many channels reported each, beside the open story, where a fact two channels report differently is marked": "Përmbledhja e mëngjesit në Portal X: lajmet e ditës me numrin e kanaleve që i raportuan, pranë lajmit të hapur, ku shënohet një fakt që dy kanale e raportojnë ndryshe",
   "Today": "Sot",
   "Search": "Kërko",
   "Channels": "Kanalet",
@@ -282,7 +278,13 @@
   "AI systems that do the repeated work.": "Sisteme me AI që e bëjnë punën e përsëritur.",
   "Language": "Gjuha",
   "Privacy": "Privatësia",
-  "Photographs via Wikimedia Commons": "Fotografi nga Wikimedia Commons"
+  "Photographs via Wikimedia Commons": "Fotografi nga Wikimedia Commons",
+  "News portal": "Portal lajmesh",
+  "We build AI systems that read, listen, answer and report for your team, in Albanian, Macedonian and English. A portal we built already watches six TV channels every night.": "Ndërtojmë sisteme me AI që lexojnë, dëgjojnë, përgjigjen dhe raportojnë për ekipin tuaj, në shqip, maqedonisht dhe anglisht. Një portal që kemi ndërtuar ndjek tashmë gjashtë kanale televizive çdo mbrëmje.",
+  "See the portal": "Shikoni portalin",
+  "A portal that reads the evening news": "Një portal që lexon lajmet e mbrëmjes",
+  "The portal's morning briefing: the day's stories with how many channels reported each, beside the open story, where a fact two channels report differently is marked": "Përmbledhja e mëngjesit në portal: lajmet e ditës me numrin e kanaleve që i raportuan, pranë lajmit të hapur, ku shënohet një fakt që dy kanale e raportojnë ndryshe",
+  "Portal": "Portali"
  },
  "head": [
   [
