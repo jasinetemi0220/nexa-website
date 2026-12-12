@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -106,8 +108,10 @@
   .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
   .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app .ui-doc { width: 100%; padding: var(--s-5) 96px var(--s-5) var(--s-5); }
-  .app .ui-doc__page { padding-right: 124px; }
+  .app > .app__pane--open { display: grid; grid-template-columns: minmax(0, 1fr); }   /* the page runs to the foot of the frame */
+  .app .ui-doc { width: 100%; padding: var(--s-5) 96px 0 var(--s-5); }
+  .app .ui-doc__page { padding-right: 140px; }
+  .app .ui-doc__note { right: var(--s-4); }
   @media (max-width: 639px) {
     .app .ui-doc { padding: var(--s-4) var(--s-4) 0; }
     .app .ui-doc__page { padding-right: 20px; }
@@ -127,6 +131,15 @@
     .app > .app__pane--list { display: none; }
     .app > .app__pane + .app__pane { border-top: 0; }
   }
+
+  /* the portal's screen takes its height from the window (the section's screen less the words above it), with a least height so
+     a short window never squeezes it into a strip. Stretching it with flex let Safari draw its rows past the frame. */
+  main > #portal.section > .wrap > .app { flex: none; --rest: 465px; --least: 340px; --most: 760px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100lvh - var(--rest)), var(--most)); }
+  @media (min-width: 640px) { main > #portal.section > .wrap > .app { --rest: 420px; --least: 500px; --most: 900px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100svh - var(--rest)), var(--most)); } }
+  @media (min-width: 1024px) { main > #portal.section > .wrap > .app { --rest: 403px; --least: 380px; --most: 716px; grid-template-rows: minmax(0, 1fr); } }
+  @media (min-width: 1280px) { main > #portal.section > .wrap > .app { --rest: 373px; } }
 
   /* card groups: one panel height each */
   #automations .panel { --p-h: 300px; }
@@ -186,6 +199,13 @@
   #guardrails .panel { --p-h: 600px; }
   #audit .panel { --p-h: 400px; }
   #audit .ui-doc__note { top: auto !important; bottom: 144px; }
+  /* a tall window: the reply and the task field take the room, so the form does not float over an empty half */
+  @media (min-width: 1280px) and (min-height: 840px) {
+    #audit .grid { flex: 1 0 auto; align-items: stretch; }
+    #audit .stack-4 { display: flex; flex-direction: column; }
+    #audit .panel { flex: 1 1 auto; max-height: 600px; }
+    #audit textarea { min-height: 280px; }
+  }
   @media (max-width: 639px) {
     #audit .panel { --p-h: 390px; }
     #audit .ui-doc { padding-right: 0; }
@@ -258,6 +278,42 @@
     .shop > .panel { min-height: 400px; } .shop--lead > .panel { min-height: 440px; }
   }
 
+  /* seven questions on one screen */
+  @media (min-width: 1024px) { #faq .faq > .faq__item { gap: var(--s-1); padding-block: 18px; } #faq .faq > .faq__item:first-child { padding-top: 0; } }
+
+  /* ideas by business: the tabs across the wrap, then the words beside the flow the idea runs through */
+  #ideas .section-head { margin-bottom: var(--s-6); }
+  #ideas .tabs { margin-bottom: var(--s-6); }
+  #ideas .ideas { align-items: stretch; }
+  .idea { display: flex; flex-direction: column; align-items: flex-start; }
+  /* beside the flow every idea keeps its place, so the section stays one height whichever business is chosen */
+  @media (min-width: 1024px) {
+    .ideas__words { display: grid; }
+    .ideas__words > .idea { grid-area: 1 / 1; display: flex !important; }
+    .ideas__words > .idea[hidden] { visibility: hidden; }
+  }
+  @media (min-width: 1280px) { #ideas .ideas__words { grid-column: 1 / span 6; padding-right: var(--s-7); } #ideas .ideas__flow { grid-column: 7 / -1; } }
+  @media (max-width: 1023px) { #ideas .ideas { row-gap: var(--s-6); } }
+  /* the two lists of the bank drawing: on a small laptop their heads keep the name and drop the side word */
+  .ideas__flow .dg-node--system { container-type: inline-size; }
+  .ideas__flow .dg[data-tier="l"] .dg-node--system { --dg-sys-w: inherit; }   /* the width the drawing worked out for this panel */
+  @container (max-width: 190px) { .ideas__flow .dg-sys__head .dg-meta { display: none; } }
+  @media (max-width: 639px) { #ideas .tab { padding-inline: 12px; } }
+  .idea h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.26; letter-spacing: -0.015em; text-wrap: balance; }
+  .idea__how { width: 100%; margin: var(--s-5) 0 0; border-bottom: 1px solid var(--line); }
+  .idea__how > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--s-4); padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .idea__how dt { color: var(--muted); } .idea__how dd { margin: 0; text-wrap: pretty; }
+  .idea__also { margin: var(--s-5) 0 var(--s-2); }
+  .idea__more { display: grid; gap: 6px; margin: 0 0 var(--s-5); padding: 0; list-style: none; }
+  .idea__more li { position: relative; padding-left: 22px; line-height: 1.45; }
+  .idea__more li::before { content: ""; position: absolute; left: 1px; top: .42em; width: 11px; height: 11px;
+    background: linear-gradient(var(--accent), var(--accent)) 50% 50% / 11px 1.5px no-repeat, linear-gradient(var(--accent), var(--accent)) 50% 50% / 1.5px 11px no-repeat; }
+  .idea > .link { margin-top: auto; }
+  #ideas .dg[data-dg-ground~="glow"]::after { background: radial-gradient(ellipse 50% 66% at var(--dg-cx, 50%) var(--dg-cy, 50%), color-mix(in oklab, var(--dg-pulse) 22%, transparent), transparent 100%); }
+  #ideas .ideas__flow { --p-h: 396px; border-radius: var(--r-lg); background: #0a160b; box-shadow: inset 0 0 0 1px var(--line); }
+  /* a tall window: the drawing grows with it, from the window's own height */
+  @media (min-width: 1280px) { #ideas .ideas__flow { --p-h: clamp(396px, 100svh - 556px, 620px); } }
+
   /* the smallest phones: a long Macedonian button label fits its column */
   @media (max-width: 339px) { .btn { padding-inline: 12px; font-size: 15px; } }
 
@@ -265,7 +321,7 @@
   .guard-facts { display: grid; gap: var(--s-3); margin: 0; padding: var(--s-3) 0 0; list-style: none; }
   .guard-facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
 </style>
-<style>.cta-short { display: none; } @media (max-width: 479px) { .nav__actions .cta-long { display: none; } .nav__actions .cta-short { display: inline; } }</style>
+<style>.cta-short { display: none; } @media (max-width: 479px), (min-width: 1024px) and (max-width: 1279px) { .nav__actions .cta-long { display: none; } .nav__actions .cta-short { display: inline; } }</style>
 </head>
 <body>
 <!-- type: software (an AI automation studio selling its own systems)
@@ -297,13 +353,15 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Për ekipin tuaj</p>
-              <a href="#automations">Automatizimet<span>Fatura, tendera, raporte, përgjigje</span></a>
+              <a href="#automations">Automatizimet<span>Fatura, përgjigje, kujtesa, raporte</span></a>
+              <a href="#ideas">Ide sipas biznesit<span>Dyqane, ordinanca, kontabilistë, hotele</span></a>
               <a href="#guardrails">Kufijtë<span>Buxheti, miratimi, njoftimet</span></a>
             </div>
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#automations">Automatizimet</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ideas">Ide</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">Procesi</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Pyetjet</a></div>
     </nav>
@@ -391,6 +449,9 @@
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">4</span><span class="ui-win__who">Hapet tregu i Vitit të Ri</span><span class="ui-win__sub">4 nga 6 kanale · 2 portale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">3</span><span class="ui-win__who">Orari i trenave për festat</span><span class="ui-win__sub">3 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">18:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">2</span><span class="ui-win__who">Punime në ujësjellës te unaza</span><span class="ui-win__sub">2 nga 6 kanale · 1 portal</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">3</span><span class="ui-win__who">Mbërrijnë vaksinat e gripit</span><span class="ui-win__sub">3 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">2</span><span class="ui-win__who">Biblioteka hapet edhe të dielën</span><span class="ui-win__sub">2 nga 6 kanale</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">2</span><span class="ui-win__who">Nis sezoni i skijimit</span><span class="ui-win__sub">2 nga 6 kanale · 1 portal</span><span class="ui-win__st is-done" data-st>Në përmbledhje</span><span class="ui-win__age">19:00</span></li>
                 </ul>
               </div>
             </div>
@@ -399,7 +460,7 @@
         <div class="app__pane app__pane--open" data-ui-loop>
           <div class="ui ui-doc" data-ui="doc">
             <article class="ui-doc__page">
-              <div class="ui-doc__label">Përmbledhja e mëngjesit · e enjte 06:30 · SQ dhe MK</div>
+              <div class="ui-doc__label">Përmbledhja e mëngjesit · e enjte 06:30 · SQ, MK</div>
               <div class="ui-doc__title">1. Bora mbyll rrugën e Mavrovës</div>
               <div class="ui-doc__text">Ekipet rrugore e mbyllën gjatë natës rrugën mbi liqen pas <mark class="ui-doc__mark is-on">40 cm borë</mark>. Shoferëve u kërkohet të presin deri në mëngjes.</div>
               <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="Përsëritje" data-msg="I njëjti raport si në edicionin e 15:30, prandaj nuk përkthehet dy herë." data-where="Lajmet e mbrëmjes, 18:30">Borëpastruesit punojnë gjithë natën</mark> dhe shërbimi rrugor pret që rruga të hapet deri në 10:00.</div>
@@ -407,6 +468,12 @@
               <div class="ui-doc__text">E raportuan 5 nga 6 kanale dhe 4 portale. Çdo raport hapet në minutën kur fillon.</div>
               <div class="ui-doc__text">2. Paralajmërim për ndotjen e ajrit në Shkup dhe Tetovë, me këshilla për shkollat dhe punën në natyrë.</div>
               <div class="ui-doc__text">3. Çmimet e karburanteve ndryshojnë të martën pas vendimit javor të rregullatorit.</div>
+              <div class="ui-doc__text">4. Reparti i ri i fëmijëve pranon pacientët e parë të hënën.</div>
+              <div class="ui-doc__text">5. Shkollat e mesme marrin datat e provimeve për gjysmëvjetorin e dytë.</div>
+              <div class="ui-doc__text">6. Kombëtarja shpall listën e lojtarëve për ndeshjet e pranverës.</div>
+              <div class="ui-doc__text">7. Tregu i Vitit të Ri hapet të shtunën në sheshin kryesor.</div>
+              <div class="ui-doc__text">8. Nga 28 dhjetori trenat qarkullojnë me orarin e festave.</div>
+              <div class="ui-doc__text">9. Një korsi e unazës mbetet e mbyllur deri të premten për shkak të punimeve në ujësjellës.</div>
             </article>
             <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
               <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Faktet ndryshojnë</span></div>
@@ -500,7 +567,7 @@
         <div class="grid">
           <article class="card card--row card--open span-6 m-nolift">
             <h3>AI i fut faturat në kontabilitetin tuaj</h3>
-            <p>Përcillni një PDF ose një foto nga telefoni. Furnitori, data, shuma dhe TVSH-ja përfundojnë në Excel ose në programin tuaj të kontabilitetit.</p>
+            <p>Përcillni një PDF ose një foto nga telefoni. Furnitori, data, shuma dhe TVSH-⁠ja përfundojnë në Excel ose në programin tuaj të kontabilitetit.</p>
             <div class="panel" data-fx="silk-folds" data-fx-seed="31" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
               <div class="stage stage--fade-br"><div class="at-corner wide" style="--w:680px;--ax:40px;--ay:48px" data-ui-loop>
                 <div class="ui ui-files" data-ui="files" data-reading="Po lexohet fatura {n} nga {total}">
@@ -509,7 +576,7 @@
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Fatura 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Faturë karburanti</span><span class="ui-file__kind">Foto nga WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Fatura e telefonit, nëntor</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Qiraja e zyrës, dhjetor.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Qiraja, dhjetor.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Toner printeri</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Libri kontabël 2026.xlsx</span><span class="ui-file__kind">Excel, u shtuan 6 rreshta</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                   </ul>
@@ -545,15 +612,15 @@
       </div>
       <div class="grid">
         <article class="card card--row card--open span-4 m-nolift">
-          <h3>Gjen tendera për ekipin tuaj</h3>
-          <p>Çdo mëngjes lexon tenderat e rinj publikë dhe ju dërgon ata të fushës suaj.</p>
+          <h3>U kujton klientëve faturat e papaguara</h3>
+          <p>Kur faturës i kalon afati, klienti merr një mesazh të sjellshëm. Kujtesat ndalen sapo të arrijë pagesa.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="33" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:max(24px, 100% - 270px);--ay-sm:24px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Tender i ri: mobilie zyre<time>07:00</time></span><span class="ui-note__body">Komuna, 3 lote, afati 22 dhj.</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Hap</span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">IT</span><span class="ui-note__text"><span class="ui-note__title">Tender i ri: mbështetje IT<time>07:00</time></span><span class="ui-note__body">Spital publik, 1 lot, afati 29 dhj.</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">41 tendera të rinj të lexuar<time>07:00</time></span><span class="ui-note__body">2 përputhen me fushën tuaj</span></span></li>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Kujtesë, fatura 311<time>09:00</time></span><span class="ui-note__body">18.400 den, 14 ditë vonesë</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Hap</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Fatura 318 u pagua<time>08:41</time></span><span class="ui-note__body">24.800 den, kujtesat u ndalën</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">7 kujtesa këtë javë<time>Hën</time></span><span class="ui-note__body">5 të paguara deri tani</span></span></li>
                 </ul>
               </div>
             </div></div>
@@ -563,7 +630,7 @@
           <h3>Dërgon shifrat e djeshme në 07:00</h3>
           <p>Shitjet, rezervimet dhe shpenzimet për reklama nga aplikacionet tuaja, në një mesazh para se të fillojë dita.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
-            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:max(24px, 100% - 330px)">
+            <div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:420px;--ax:24px;--ay:max(24px, 100% - 330px)">
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="164" data-to="184" data-suffix=".300 den">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">Shitjet dje</span><span class="ui-stat__range">E mërkurë<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
@@ -598,7 +665,7 @@
                 </div>
                 <div class="ui-search__group">Dokumentet</div>
                 <ul class="ui-search__list" data-search-list>
-                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Rregullorja e <b>pushimeve</b>, neni 3: 24 <b>ditë</b></span><span class="ui-search__m">PDF</span></li>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Pushimet</b>, neni 3: 24 <b>ditë</b></span><span class="ui-search__m">PDF</span></li>
                   <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Kontrata e punës, neni për <b>pushimin</b></span><span class="ui-search__m">Word</span></li>
                   <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Re: Plani i <b>pushimeve</b> për janar</span><span class="ui-search__m">Email</span></li>
                 </ul>
@@ -607,6 +674,124 @@
             </div></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ideas" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ideas-h">Ide automatizimi për biznesin tuaj. <span class="muted">AI më vete vetëm lexon dhe shkruan. Ne e lidhim me korrierin, bankën dhe kalendarin tuaj, që ta çojë punën deri në fund.</span></h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Lloji i biznesit">
+        <button class="tab" type="button" role="tab" id="tab-shops" aria-controls="idea-shops flow-shops" aria-selected="true">Dyqane online</button>
+        <button class="tab" type="button" role="tab" id="tab-clinics" aria-controls="idea-clinics flow-clinics" aria-selected="false">Ordinanca dhe sallone</button>
+        <button class="tab" type="button" role="tab" id="tab-accountants" aria-controls="idea-accountants flow-accountants" aria-selected="false">Kontabilistë</button>
+        <button class="tab" type="button" role="tab" id="tab-hotels" aria-controls="idea-hotels flow-hotels" aria-selected="false">Hotele dhe restorante</button>
+        <button class="tab" type="button" role="tab" id="tab-wholesalers" aria-controls="idea-wholesalers flow-wholesalers" aria-selected="false">Shitje me shumicë</button>
+        <button class="tab" type="button" role="tab" id="tab-sales" aria-controls="idea-sales flow-sales" aria-selected="false">Ekipe të shitjes</button>
+      </div>
+      <div class="grid grid--top ideas">
+        <div class="span-5 ideas__words">
+          <div class="idea" role="tabpanel" id="idea-shops" aria-labelledby="tab-shops">
+            <h3>Porosi që e thërrasin vetë korrierin</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>Lexon emrin, adresën dhe artikujt nga biseda</dd></div>
+              <div><dt>Ne lidhim</dt><dd>Instagramin, korrierin, tabelën e stokut, Viberin</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>Krahason çdo pagesë të korrierit me porositë tuaja</li>
+              <li>Përditëson çmimet tuaja nga Excel-⁠i i furnitorit</li>
+              <li>Kërkon një vlerësim pas çdo dorëzimi</li>
+              <li>I përgjigjet pyetjes „ku është pakoja?“ sipas gjurmimit të korrierit</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Porosi që e thërrasin vetë korrierin">Pyetni për këtë ide</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-clinics" aria-labelledby="tab-clinics" hidden>
+            <h3>Termine të anuluara që mbushen sërish</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>Kupton „nuk mund të vij nesër“ në tri gjuhë</dd></div>
+              <div><dt>Ne lidhim</dt><dd>WhatsApp-⁠in, Google Calendar-⁠in, listën e pritjes, Viberin</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>Dërgon formularin para vizitës së parë</li>
+              <li>U kthen mesazh thirrjeve të papërgjigjura</li>
+              <li>I fton klientët kur u vjen koha për vizitën e radhës</li>
+              <li>Cakton termine nga mesazhet në Instagram</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Termine të anuluara që mbushen sërish">Pyetni për këtë ide</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-accountants" aria-labelledby="tab-accountants" hidden>
+            <h3>Pagesa bankare të lidhura me faturat</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>Lexon përshkrimin e pagesës, sido që të jetë shkruar</dd></div>
+              <div><dt>Ne lidhim</dt><dd>Ekstraktin bankar, programin e kontabilitetit, e-⁠mailin</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>Ia kërkon secilit klient dokumentet që mungojnë</li>
+              <li>Dërgon faturat në e-⁠Faktura dhe e ruan përgjigjen</li>
+              <li>Vendos çdo dokument në dosjen e klientit të duhur</li>
+              <li>I kujton secilit klient afatin tatimor</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Pagesa bankare të lidhura me faturat">Pyetni për këtë ide</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-hotels" aria-labelledby="tab-hotels" hidden>
+            <h3>Rezervime nga çdo kanal në një kalendar</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>Lexon datat, mysafirët dhe dëshirat nga mesazhet e thirrjet</dd></div>
+              <div><dt>Ne lidhim</dt><dd>Booking.com, Airbnb, Instagramin, Google Calendar-⁠in</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>Dërgon udhëzimet e hyrjes një ditë para mbërritjes</li>
+              <li>Porosit furnizimet sipas shitjeve të javës së kaluar</li>
+              <li>I dërgon pronarit xhiron e ditës në mbyllje</li>
+              <li>Dërgon kodin e derës sapo të paguhet qëndrimi</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Rezervime nga çdo kanal në një kalendar">Pyetni për këtë ide</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-wholesalers" aria-labelledby="tab-wholesalers" hidden>
+            <h3>Porosi nga Viberi të shkruara në ERP-⁠në tuaj</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>E kthen „pesë kuti qumësht“ në kode produktesh</dd></div>
+              <div><dt>Ne lidhim</dt><dd>Viberin, ERP-⁠në tuaj, printerin e depos</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>Përgatit porosinë e re kur stoku pakësohet</li>
+              <li>Planifikon ndalesat e çdo furgoni nga porositë e ditës</li>
+              <li>Ju paralajmëron kur blerësi e kalon limitin e kreditit</li>
+              <li>Dërgon faturën sapo të nënshkruhet dorëzimi</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Porosi nga Viberi të shkruara në ERP-në tuaj">Pyetni për këtë ide</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-sales" aria-labelledby="tab-sales" hidden>
+            <h3>Kontakte nga reklamat, me përgjigje sapo mbërrijnë</h3>
+            <dl class="idea__how">
+              <div><dt>AI bën</dt><dd>Shkruan përgjigjen e parë në gjuhën e klientit</dd></div>
+              <div><dt>Ne lidhim</dt><dd>Facebook-⁠un, CRM-⁠në tuaj, WhatsApp-⁠in, Google Calendar-⁠in</dd></div>
+            </dl>
+            <p class="idea__also muted">Mund të ndërtojmë edhe</p>
+            <ul class="idea__more">
+              <li>E kthen thirrjen e regjistruar në shënime në CRM</li>
+              <li>Përgatit ofertën nga lista juaj e çmimeve</li>
+              <li>U shkruan sërish kontakteve që kanë heshtur</li>
+              <li>Tregon cila reklamë e solli çdo shitje</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Kontakte nga reklamat, me përgjigje sapo mbërrijnë">Pyetni për këtë ide</a>
+          </div>
+        </div>
+        <div class="panel span-7 ideas__flow">
+          <div class="dg" id="flow-shops" data-diagram><script type="application/json">{"layout":"lanes","alt":"Një porosi e shkruar në Instagram vjen te Nexa, që printon etiketën e korrierit, përditëson tabelën e stokut dhe i dërgon klientit gjurmimin në Viber.","ground":"glow dots","input":{"label":"Porosi e re","icon":"si-instagram","sub":"Mesazh, 14:02"},"core":{"label":"Nexa","icon":"ui:nexa"},"lanes":[{"label":"Etiketa u printua","icon":"ui:truck","done":true,"sub":"Marrja në 16:00"},{"label":"Stoku u përditësua","icon":"google-sheets","done":true,"sub":"12 → 9 copë"},{"label":"Gjurmimi u dërgua","icon":"viber","done":true,"sub":"Te klienti"}]}</script></div>
+          <div class="dg" id="flow-clinics" data-diagram hidden><script type="application/json">{"layout":"free","alt":"Një klient anulon në WhatsApp, termini lirohet në Google Calendar, i ofrohet listës së pritjes në Viber dhe caktohet i pari që pranon.","ground":"glow dots","nodes":[{"id":"a","label":"Vizita u anulua","icon":"whatsapp","sub":"Mesazh, 14:02","at":[0.2,0.27],"atCompact":[0.5,0.13]},{"id":"b","label":"Termini u lirua","icon":"google-calendar","sub":"E premte, 10:30","at":[0.77,0.27],"atCompact":[0.5,0.38]},{"id":"c","label":"U pyet lista e pritjes","icon":"viber","sub":"3 klientë, 14:03","at":[0.77,0.73],"atCompact":[0.5,0.63]},{"id":"d","label":"Termini u plotësua","icon":"ui:calendar-check","sub":"Në 14:11","done":true,"at":[0.24,0.73],"atCompact":[0.5,0.88]}],"edges":[{"from":"a","to":"b"},{"from":"b","to":"c"},{"from":"c","to":"d"}]}</script></div>
+          <div class="dg" id="flow-accountants" data-diagram hidden><script type="application/json">{"layout":"sync","alt":"Tri pagesa në ekstraktin bankar, me përshkrime të shkruara me dorë, lidhen me tri fatura të hapura.","ground":"glow dots","left":{"label":"Banka","icon":"ui:landmark","meta":"sot","rows":[{"label":"„fat 318“","meta":"24.800"},{"label":"„për nëntor“","meta":"9.150"},{"label":"„pjesa e 325“","meta":"61.000"}]},"link":{"label":"Përputhen","icon":"ui:check"},"right":{"label":"Faturat","icon":"xlsx","meta":"të hapura","rows":[{"label":"Nr. 318","meta":"24.800"},{"label":"Nr. 321","meta":"9.150"},{"label":"Nr. 325","meta":"61.000"}]}}</script></div>
+          <div class="dg" id="flow-hotels" data-diagram hidden><script type="application/json">{"layout":"fanin","alt":"Rezervimet nga Booking.com, Airbnb, Instagrami dhe telefoni mblidhen në një kalendar dhe recepsioni merr mesazh në Telegram.","ground":"glow dots","sources":[{"label":"Booking.com","icon":"si:bookingdotcom","sub":"2 net"},{"label":"Airbnb","icon":"airbnb","sub":"E premte–e diel"},{"label":"Instagram","icon":"si-instagram","sub":"Tavolinë për 6"},{"label":"Telefonatë","icon":"ui:phone","sub":"Sonte, 20:00"}],"target":{"label":"Një kalendar","icon":"google-calendar"},"then":{"label":"Recepsioni","icon":"telegram"}}</script></div>
+          <div class="dg" id="flow-wholesalers" data-diagram hidden><script type="application/json">{"layout":"tree","alt":"Një porosi e dërguar në Viber ndahet në stok, limit krediti dhe depo, dhe secila kryhet me radhë.","ground":"glow dots","root":{"label":"Porosia","icon":"viber","children":[{"label":"Stoku","icon":"ui:package","children":[{"label":"5 të rezervuara","done":true}]},{"label":"Krediti","icon":"ui:credit-card","children":[{"label":"Brenda limitit","done":true}]},{"label":"Depoja","icon":"ui:warehouse","children":[{"label":"Fletëdalja gati","done":true},{"label":"Furgoni 2, 08:00","done":true}]}]}}</script></div>
+          <div class="dg" id="flow-sales" data-diagram hidden><script type="application/json">{"layout":"bowtie","alt":"Kontaktet nga Facebook-u, Instagrami dhe faqja vijnë te Nexa, që krijon kontaktin në HubSpot, përgjigjet në WhatsApp, cakton një telefonatë dhe njofton shitësin.","ground":"glow dots","sources":[{"label":"Facebook","icon":"facebook","sub":"Formular reklame"},{"label":"Instagram","icon":"si-instagram","sub":"Mesazh"},{"label":"Faqja","icon":"ui:globe","sub":"Formulari i kontaktit"}],"core":{"label":"Nexa","icon":"ui:nexa"},"targets":[{"label":"HubSpot","icon":"si-hubspot","sub":"Kontakti u krijua"},{"label":"WhatsApp","icon":"whatsapp","sub":"Përgjigjja e parë"},{"label":"Google Calendar","icon":"google-calendar","sub":"Telefonatë në 11:30"},{"label":"Telegram","icon":"telegram","sub":"Shitësi u njoftua"}]}</script></div>
+        </div>
       </div>
     </div>
   </section>
@@ -627,7 +812,7 @@
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:max(24px, 50% - 150px);--ay-sm:24px" data-ui-loop>
               <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Analiza e kohës · recepsioni</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 nga 5 të matura</div></div>
+                <div class="ui-checks__head"><div class="ui-title">Analiza · recepsioni</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 nga 5 të matura</div></div>
                 <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
                 <ul class="ui-checks__list">
                   <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Përgjigje në Instagram dhe Viber, 9 orë</span></li>
@@ -647,7 +832,7 @@
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:max(24px, 50% - 150px);--ay-sm:24px">
               <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Çfarë mund të bëjë vetë</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 nga 4 aktive</div></div>
+                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Çfarë bën vetë</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 nga 4 aktive</div></div>
                 <ul class="ui-toggles__list">
                   <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Përgjigju pyetjeve për rezervime</span><span class="ui-tg__sub">Nga kalendari dhe çmimorja juaj</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Përgjigju pyetjeve për rezervime" tabindex="-1"><i></i></button></li>
                   <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Rezervo një termin të lirë</span><span class="ui-tg__sub">Konfirmon me mesazh</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Rezervo një termin të lirë" tabindex="-1"><i></i></button></li>
@@ -667,10 +852,10 @@
               <div class="ui ui-panel ui-apps" data-ui="integrations">
                 <div class="ui-head"><div class="ui-title">Ku punon</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 të lidhura</div></div>
                 <ul class="ui-apps__list">
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">U përgjigjet mesazheve të klientëve</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
-                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Dërgon kujtesa për takimet</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">U përgjigjet klientëve</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Dërgon kujtesa</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
                   <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Shkruan shifrat ditore</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ju njofton për çdo ekzekutim</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ju njofton çdo herë</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
                 </ul>
               </div>
             </div></div>
@@ -741,6 +926,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Sa kushton një automatizim?</h3><p>Varet nga detyra. Çmimin e merrni pas analizës së kohës, para se të fillojë çdo punë.</p></div>
           <div class="faq__item"><h3>A i duhet Nexa-s një person për IT nga ana jonë?</h3><p>Jo. Ne e vendosim, e ndjekim dhe e rregullojmë. Ekipi juaj vazhdon me aplikacionet që përdor tashmë.</p></div>
+          <div class="faq__item"><h3>Po nëse një nga aplikacionet tona nuk lidhet dot?</h3><p>Këtë e kontrollojmë të parën, në analizën e kohës. Një aplikacion pa lidhje të vetën shpesh mund të punojë përmes skedarit të eksportuar ose e-⁠mailit.</p></div>
           <div class="faq__item"><h3>A punon në shqip dhe maqedonisht?</h3><p>Po, edhe në anglisht, me shkrim dhe me zë. Teksti në maqedonisht kontrollohet që të mbetet në maqedonishten standarde.</p></div>
           <div class="faq__item"><h3>Ku i mban Nexa të dhënat tona?</h3><p>Aty ku zgjidhni ju: në kompjuterin ose serverin tuaj, ose në një server që e mbajmë ne në Evropë.</p></div>
           <div class="faq__item"><h3>Po nëse AI gabon?</h3><p>Kur nuk është i sigurt, pyet një person. Ju vendosni cilat përgjigje presin miratimin tuaj.</p></div>
@@ -794,7 +980,7 @@
                   <div class="ui-doc__title">Çfarë do të automatizonim së pari</div>
                   <div class="ui-doc__text">1. <mark class="ui-doc__mark is-on">Faturat në kontabilitet</mark>, sot 11 orë në javë me dorë.</div>
                   <div class="ui-doc__text">2. <mark class="ui-doc__mark" data-kind="E dyta" data-msg="Kujtesa për klientët për dokumentet që mungojnë, të dërguara nga emaili juaj." data-where="Sot 5 orë në javë">Kujtesat për dokumentet që mungojnë</mark>, 5 orë në javë.</div>
-                  <div class="ui-doc__text">3. Një përmbledhje mujore e TVSH-së për çdo klient, 4 orë në javë.</div>
+                  <div class="ui-doc__text">3. Një përmbledhje mujore e TVSH-⁠së për çdo klient, 4 orë në javë.</div>
                 </article>
                 <aside class="ui-doc__note ui-panel is-on">
                   <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Automatizimi i parë</span></div>
@@ -845,7 +1031,7 @@
           <p class="footer__lede">Sisteme me AI që e bëjnë punën e përsëritur.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projektet</h3><ul><li><a href="#shops">Dyqane online</a></li><li><a href="#portal">Portal lajmesh</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Automatizimet</h3><ul><li><a href="#automations">Automatizimet</a></li><li><a href="#process">Procesi</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Automatizimet</h3><ul><li><a href="#automations">Automatizimet</a></li><li><a href="#ideas">Ide</a></li><li><a href="#process">Procesi</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Kufijtë</h3><ul><li><a href="#guardrails">Kufijtë</a></li><li><a href="#faq">Pyetjet</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Gjuha</h3><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="mk.html" hreflang="mk" lang="mk">Македонски</a></li></ul></div>
       </div>
@@ -861,6 +1047,12 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module">
+  // "Ask about this idea" carries the idea into the form, unless the visitor has already written something there
+  const task = document.getElementById('f-task'); let put = '';
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-idea]'); if (a && task && (!task.value || task.value === put)) task.value = put = a.dataset.idea; });
+</script>
 <script>(()=>{const L={'Pause animation':'Ndal animacionin','Play animation':'Luaj animacionin'};const f=b=>{const a=b.getAttribute('aria-label');if(L[a]){b.setAttribute('aria-label',L[a]);b.title=L[a];}};new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.classList&&m.target.classList.contains('loop-pause'))f(m.target);}else for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList.contains('loop-pause'))f(n);n.querySelectorAll('.loop-pause').forEach(f);}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});})();</script>
 </body>
 </html>

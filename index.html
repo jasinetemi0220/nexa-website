@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -106,8 +108,10 @@
   .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
   .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app .ui-doc { width: 100%; padding: var(--s-5) 96px var(--s-5) var(--s-5); }
-  .app .ui-doc__page { padding-right: 124px; }
+  .app > .app__pane--open { display: grid; grid-template-columns: minmax(0, 1fr); }   /* the page runs to the foot of the frame */
+  .app .ui-doc { width: 100%; padding: var(--s-5) 96px 0 var(--s-5); }
+  .app .ui-doc__page { padding-right: 140px; }
+  .app .ui-doc__note { right: var(--s-4); }
   @media (max-width: 639px) {
     .app .ui-doc { padding: var(--s-4) var(--s-4) 0; }
     .app .ui-doc__page { padding-right: 20px; }
@@ -127,6 +131,15 @@
     .app > .app__pane--list { display: none; }
     .app > .app__pane + .app__pane { border-top: 0; }
   }
+
+  /* the portal's screen takes its height from the window (the section's screen less the words above it), with a least height so
+     a short window never squeezes it into a strip. Stretching it with flex let Safari draw its rows past the frame. */
+  main > #portal.section > .wrap > .app { flex: none; --rest: 465px; --least: 340px; --most: 760px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100lvh - var(--rest)), var(--most)); }
+  @media (min-width: 640px) { main > #portal.section > .wrap > .app { --rest: 420px; --least: 500px; --most: 900px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100svh - var(--rest)), var(--most)); } }
+  @media (min-width: 1024px) { main > #portal.section > .wrap > .app { --rest: 403px; --least: 380px; --most: 716px; grid-template-rows: minmax(0, 1fr); } }
+  @media (min-width: 1280px) { main > #portal.section > .wrap > .app { --rest: 373px; } }
 
   /* card groups: one panel height each */
   #automations .panel { --p-h: 300px; }
@@ -186,6 +199,13 @@
   #guardrails .panel { --p-h: 600px; }
   #audit .panel { --p-h: 400px; }
   #audit .ui-doc__note { top: auto !important; bottom: 144px; }
+  /* a tall window: the reply and the task field take the room, so the form does not float over an empty half */
+  @media (min-width: 1280px) and (min-height: 840px) {
+    #audit .grid { flex: 1 0 auto; align-items: stretch; }
+    #audit .stack-4 { display: flex; flex-direction: column; }
+    #audit .panel { flex: 1 1 auto; max-height: 600px; }
+    #audit textarea { min-height: 280px; }
+  }
   @media (max-width: 639px) {
     #audit .panel { --p-h: 390px; }
     #audit .ui-doc { padding-right: 0; }
@@ -258,6 +278,42 @@
     .shop > .panel { min-height: 400px; } .shop--lead > .panel { min-height: 440px; }
   }
 
+  /* seven questions on one screen */
+  @media (min-width: 1024px) { #faq .faq > .faq__item { gap: var(--s-1); padding-block: 18px; } #faq .faq > .faq__item:first-child { padding-top: 0; } }
+
+  /* ideas by business: the tabs across the wrap, then the words beside the flow the idea runs through */
+  #ideas .section-head { margin-bottom: var(--s-6); }
+  #ideas .tabs { margin-bottom: var(--s-6); }
+  #ideas .ideas { align-items: stretch; }
+  .idea { display: flex; flex-direction: column; align-items: flex-start; }
+  /* beside the flow every idea keeps its place, so the section stays one height whichever business is chosen */
+  @media (min-width: 1024px) {
+    .ideas__words { display: grid; }
+    .ideas__words > .idea { grid-area: 1 / 1; display: flex !important; }
+    .ideas__words > .idea[hidden] { visibility: hidden; }
+  }
+  @media (min-width: 1280px) { #ideas .ideas__words { grid-column: 1 / span 6; padding-right: var(--s-7); } #ideas .ideas__flow { grid-column: 7 / -1; } }
+  @media (max-width: 1023px) { #ideas .ideas { row-gap: var(--s-6); } }
+  /* the two lists of the bank drawing: on a small laptop their heads keep the name and drop the side word */
+  .ideas__flow .dg-node--system { container-type: inline-size; }
+  .ideas__flow .dg[data-tier="l"] .dg-node--system { --dg-sys-w: inherit; }   /* the width the drawing worked out for this panel */
+  @container (max-width: 190px) { .ideas__flow .dg-sys__head .dg-meta { display: none; } }
+  @media (max-width: 639px) { #ideas .tab { padding-inline: 12px; } }
+  .idea h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.26; letter-spacing: -0.015em; text-wrap: balance; }
+  .idea__how { width: 100%; margin: var(--s-5) 0 0; border-bottom: 1px solid var(--line); }
+  .idea__how > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--s-4); padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .idea__how dt { color: var(--muted); } .idea__how dd { margin: 0; text-wrap: pretty; }
+  .idea__also { margin: var(--s-5) 0 var(--s-2); }
+  .idea__more { display: grid; gap: 6px; margin: 0 0 var(--s-5); padding: 0; list-style: none; }
+  .idea__more li { position: relative; padding-left: 22px; line-height: 1.45; }
+  .idea__more li::before { content: ""; position: absolute; left: 1px; top: .42em; width: 11px; height: 11px;
+    background: linear-gradient(var(--accent), var(--accent)) 50% 50% / 11px 1.5px no-repeat, linear-gradient(var(--accent), var(--accent)) 50% 50% / 1.5px 11px no-repeat; }
+  .idea > .link { margin-top: auto; }
+  #ideas .dg[data-dg-ground~="glow"]::after { background: radial-gradient(ellipse 50% 66% at var(--dg-cx, 50%) var(--dg-cy, 50%), color-mix(in oklab, var(--dg-pulse) 22%, transparent), transparent 100%); }
+  #ideas .ideas__flow { --p-h: 396px; border-radius: var(--r-lg); background: #0a160b; box-shadow: inset 0 0 0 1px var(--line); }
+  /* a tall window: the drawing grows with it, from the window's own height */
+  @media (min-width: 1280px) { #ideas .ideas__flow { --p-h: clamp(396px, 100svh - 556px, 620px); } }
+
   /* the smallest phones: a long Macedonian button label fits its column */
   @media (max-width: 339px) { .btn { padding-inline: 12px; font-size: 15px; } }
 
@@ -296,13 +352,15 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">For your team</p>
-              <a href="#automations">Automations<span>Invoices, tenders, reports, replies</span></a>
+              <a href="#automations">Automations<span>Invoices, replies, reminders, reports</span></a>
+              <a href="#ideas">Ideas by business<span>Shops, clinics, accountants, hotels</span></a>
               <a href="#guardrails">Limits<span>Budget, approval, alerts</span></a>
             </div>
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#automations">Automations</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ideas">Ideas</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
@@ -390,6 +448,9 @@
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">4</span><span class="ui-win__who">New Year market opens</span><span class="ui-win__sub">4 of 6 channels · 2 portals</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">19:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">3</span><span class="ui-win__who">Holiday train timetable</span><span class="ui-win__sub">3 of 6 channels</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">18:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">2</span><span class="ui-win__who">Water works on the ring road</span><span class="ui-win__sub">2 of 6 channels · 1 portal</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">19:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">3</span><span class="ui-win__who">Flu vaccines arrive</span><span class="ui-win__sub">3 of 6 channels</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">19:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">2</span><span class="ui-win__who">City library opens on Sundays</span><span class="ui-win__sub">2 of 6 channels</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">2</span><span class="ui-win__who">Ski season starts</span><span class="ui-win__sub">2 of 6 channels · 1 portal</span><span class="ui-win__st is-done" data-st>In briefing</span><span class="ui-win__age">19:00</span></li>
                 </ul>
               </div>
             </div>
@@ -406,6 +467,12 @@
               <div class="ui-doc__text">Reported by 5 of 6 channels and 4 portals. Each report opens at the minute it starts.</div>
               <div class="ui-doc__text">2. Air pollution warning for Skopje and Tetovo, with advice for schools and outdoor work.</div>
               <div class="ui-doc__text">3. Fuel prices change on Tuesday after the regulator’s weekly decision.</div>
+              <div class="ui-doc__text">4. The new children’s ward takes its first patients on Monday.</div>
+              <div class="ui-doc__text">5. High schools get the exam dates for the second term.</div>
+              <div class="ui-doc__text">6. The national team names its squad for the spring matches.</div>
+              <div class="ui-doc__text">7. The New Year market opens on the main square on Saturday.</div>
+              <div class="ui-doc__text">8. Trains run on the holiday timetable from 28 December.</div>
+              <div class="ui-doc__text">9. Water works close one lane of the ring road until Friday.</div>
             </article>
             <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
               <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Facts differ</span></div>
@@ -508,7 +575,7 @@
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Invoice 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Fuel receipt</span><span class="ui-file__kind">WhatsApp photo</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Phone bill, November</span><span class="ui-file__kind">Gmail attachment</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Office rent, December.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Rent, December.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Printer toner</span><span class="ui-file__kind">Gmail attachment</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Ledger 2026.xlsx</span><span class="ui-file__kind">Excel, 6 rows added</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                   </ul>
@@ -544,15 +611,15 @@
       </div>
       <div class="grid">
         <article class="card card--row card--open span-4 m-nolift">
-          <h3>Finds tenders for your team</h3>
-          <p>Each morning it reads the new public tenders and sends the ones in your trade.</p>
+          <h3>Reminds customers who haven’t paid</h3>
+          <p>When an invoice passes its date, the customer gets a polite message. It stops once the money arrives.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="33" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:max(24px, 100% - 270px);--ay-sm:24px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">New tender: office furniture<time>07:00</time></span><span class="ui-note__body">Municipality, 3 lots, deadline 22 Dec</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">IT</span><span class="ui-note__text"><span class="ui-note__title">New tender: IT support<time>07:00</time></span><span class="ui-note__body">Public hospital, 1 lot, deadline 29 Dec</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">41 new tenders read<time>07:00</time></span><span class="ui-note__body">2 match your trade</span></span></li>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Reminder sent, invoice 311<time>09:00</time></span><span class="ui-note__body">18,400 den, 14 days late</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice 318 paid<time>08:41</time></span><span class="ui-note__body">24,800 den, reminders stopped</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">7 reminders this week<time>Mon</time></span><span class="ui-note__body">5 paid so far</span></span></li>
                 </ul>
               </div>
             </div></div>
@@ -562,7 +629,7 @@
           <h3>Sends yesterday’s numbers at 07:00</h3>
           <p>Sales, bookings and ad spend from your apps, in one message before the day starts.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
-            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:max(24px, 100% - 330px)">
+            <div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:420px;--ax:24px;--ay:max(24px, 100% - 330px)">
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="164" data-to="184" data-suffix=",300 den">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">Sales yesterday</span><span class="ui-stat__range">Wednesday<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
@@ -606,6 +673,124 @@
             </div></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ideas" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ideas-h">Automation ideas for your business. <span class="muted">AI alone can only read and write. We connect it to your courier, bank and calendar, so it finishes the job.</span></h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kind of business">
+        <button class="tab" type="button" role="tab" id="tab-shops" aria-controls="idea-shops flow-shops" aria-selected="true">Online shops</button>
+        <button class="tab" type="button" role="tab" id="tab-clinics" aria-controls="idea-clinics flow-clinics" aria-selected="false">Clinics and salons</button>
+        <button class="tab" type="button" role="tab" id="tab-accountants" aria-controls="idea-accountants flow-accountants" aria-selected="false">Accountants</button>
+        <button class="tab" type="button" role="tab" id="tab-hotels" aria-controls="idea-hotels flow-hotels" aria-selected="false">Hotels and restaurants</button>
+        <button class="tab" type="button" role="tab" id="tab-wholesalers" aria-controls="idea-wholesalers flow-wholesalers" aria-selected="false">Wholesalers</button>
+        <button class="tab" type="button" role="tab" id="tab-sales" aria-controls="idea-sales flow-sales" aria-selected="false">Sales teams</button>
+      </div>
+      <div class="grid grid--top ideas">
+        <div class="span-5 ideas__words">
+          <div class="idea" role="tabpanel" id="idea-shops" aria-labelledby="tab-shops">
+            <h3>Orders that book their own courier</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Reads the name, address and items from the chat</dd></div>
+              <div><dt>We connect</dt><dd>Instagram, the courier, your stock sheet, Viber</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Checks each courier payout against your orders</li>
+              <li>Updates your prices from the supplier’s Excel</li>
+              <li>Asks for a review after each delivery</li>
+              <li>Answers “where is my parcel?” from the courier’s tracking</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Orders that book their own courier">Ask about this idea</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-clinics" aria-labelledby="tab-clinics" hidden>
+            <h3>Cancelled appointments that fill up again</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Understands “I can’t make it tomorrow” in three languages</dd></div>
+              <div><dt>We connect</dt><dd>WhatsApp, Google Calendar, your waiting list, Viber</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Sends the intake form before a first visit</li>
+              <li>Answers a missed call with a message</li>
+              <li>Invites clients back when the next visit is due</li>
+              <li>Books visits from Instagram messages</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Cancelled appointments that fill up again">Ask about this idea</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-accountants" aria-labelledby="tab-accountants" hidden>
+            <h3>Bank payments matched to invoices</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Reads the notes people type on a transfer</dd></div>
+              <div><dt>We connect</dt><dd>The bank statement, your accounting app, email</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Asks each client for the documents still missing</li>
+              <li>Sends invoices to e-⁠Faktura and files the answer</li>
+              <li>Puts every document in the right client folder</li>
+              <li>Reminds each client before a tax deadline</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Bank payments matched to invoices">Ask about this idea</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-hotels" aria-labelledby="tab-hotels" hidden>
+            <h3>Bookings from every channel in one calendar</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Reads dates, guests and wishes from messages and calls</dd></div>
+              <div><dt>We connect</dt><dd>Booking.com, Airbnb, Instagram, Google Calendar</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Sends check-in details the day before arrival</li>
+              <li>Orders supplies from last week’s sales</li>
+              <li>Sends the owner the day’s takings at closing</li>
+              <li>Sends the door code once the stay is paid</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Bookings from every channel in one calendar">Ask about this idea</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-wholesalers" aria-labelledby="tab-wholesalers" hidden>
+            <h3>Viber orders written into your ERP</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Turns “five boxes of milk” into product codes</dd></div>
+              <div><dt>We connect</dt><dd>Viber, your ERP, the warehouse printer</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Drafts the reorder when stock runs low</li>
+              <li>Plans each van’s stops from the day’s orders</li>
+              <li>Warns you when a buyer passes the credit limit</li>
+              <li>Sends the invoice once the delivery is signed</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Viber orders written into your ERP">Ask about this idea</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-sales" aria-labelledby="tab-sales" hidden>
+            <h3>Ad leads answered as they arrive</h3>
+            <dl class="idea__how">
+              <div><dt>AI does</dt><dd>Writes the first reply in the lead’s own language</dd></div>
+              <div><dt>We connect</dt><dd>Facebook, your CRM, WhatsApp, Google Calendar</dd></div>
+            </dl>
+            <p class="idea__also muted">More we can build</p>
+            <ul class="idea__more">
+              <li>Turns a recorded call into notes in the CRM</li>
+              <li>Drafts the offer from your price list</li>
+              <li>Follows up on leads that went quiet</li>
+              <li>Shows which ad brought each sale</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Ad leads answered as they arrive">Ask about this idea</a>
+          </div>
+        </div>
+        <div class="panel span-7 ideas__flow">
+          <div class="dg" id="flow-shops" data-diagram><script type="application/json">{"layout": "lanes", "alt": "An order written on Instagram reaches Nexa, which prints the courier label, updates the stock sheet and sends the customer the tracking link on Viber.", "ground": "glow dots", "input": {"label": "New order", "icon": "si-instagram", "sub": "Message, 14:02"}, "core": {"label": "Nexa", "icon": "ui:nexa"}, "lanes": [{"label": "Label printed", "icon": "ui:truck", "done": true, "sub": "Pick-up at 16:00"}, {"label": "Stock updated", "icon": "google-sheets", "done": true, "sub": "12 → 9 pieces"}, {"label": "Tracking sent", "icon": "viber", "done": true, "sub": "To the customer"}]}</script></div>
+          <div class="dg" id="flow-clinics" data-diagram hidden><script type="application/json">{"layout": "free", "alt": "A client cancels on WhatsApp, the slot is freed in Google Calendar, offered to the waiting list on Viber, and the first yes is booked.", "ground": "glow dots", "nodes": [{"id": "a", "label": "Visit cancelled", "icon": "whatsapp", "sub": "Message, 14:02", "at": [0.2, 0.27], "atCompact": [0.5, 0.13]}, {"id": "b", "label": "Slot freed", "icon": "google-calendar", "sub": "Friday, 10:30", "at": [0.77, 0.27], "atCompact": [0.5, 0.38]}, {"id": "c", "label": "Waiting list asked", "icon": "viber", "sub": "3 clients, 14:03", "at": [0.77, 0.73], "atCompact": [0.5, 0.63]}, {"id": "d", "label": "First yes booked", "icon": "ui:calendar-check", "sub": "At 14:11", "done": true, "at": [0.24, 0.73], "atCompact": [0.5, 0.88]}], "edges": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}, {"from": "c", "to": "d"}]}</script></div>
+          <div class="dg" id="flow-accountants" data-diagram hidden><script type="application/json">{"layout": "sync", "alt": "Three payments on the bank statement, with notes typed by hand, are matched to three open invoices.", "ground": "glow dots", "left": {"label": "Bank", "icon": "ui:landmark", "meta": "today", "rows": [{"label": "“inv 318”", "meta": "24,800"}, {"label": "“for November”", "meta": "9,150"}, {"label": "“rest of 325”", "meta": "61,000"}]}, "link": {"label": "Matched", "icon": "ui:check"}, "right": {"label": "Invoices", "icon": "xlsx", "meta": "open", "rows": [{"label": "No. 318", "meta": "24,800"}, {"label": "No. 321", "meta": "9,150"}, {"label": "No. 325", "meta": "61,000"}]}}</script></div>
+          <div class="dg" id="flow-hotels" data-diagram hidden><script type="application/json">{"layout": "fanin", "alt": "Bookings from Booking.com, Airbnb, Instagram and the phone land in one calendar, and reception gets a message on Telegram.", "ground": "glow dots", "sources": [{"label": "Booking.com", "icon": "si:bookingdotcom", "sub": "2 nights"}, {"label": "Airbnb", "icon": "airbnb", "sub": "Fri to Sun"}, {"label": "Instagram", "icon": "si-instagram", "sub": "Table for 6"}, {"label": "Phone call", "icon": "ui:phone", "sub": "Tonight, 20:00"}], "target": {"label": "One calendar", "icon": "google-calendar"}, "then": {"label": "Reception told", "icon": "telegram"}}</script></div>
+          <div class="dg" id="flow-wholesalers" data-diagram hidden><script type="application/json">{"layout": "tree", "alt": "An order sent on Viber branches into stock, credit limit and warehouse, each finished in turn.", "ground": "glow dots", "root": {"label": "Viber order", "icon": "viber", "children": [{"label": "Stock", "icon": "ui:package", "children": [{"label": "5 boxes reserved", "done": true}]}, {"label": "Credit", "icon": "ui:credit-card", "children": [{"label": "Within the limit", "done": true}]}, {"label": "Warehouse", "icon": "ui:warehouse", "children": [{"label": "Pick list printed", "done": true}, {"label": "Van 2, 08:00", "done": true}]}]}}</script></div>
+          <div class="dg" id="flow-sales" data-diagram hidden><script type="application/json">{"layout": "bowtie", "alt": "Leads from Facebook, Instagram and the website reach Nexa, which creates the contact in HubSpot, replies on WhatsApp, books a call and tells the salesperson.", "ground": "glow dots", "sources": [{"label": "Facebook", "icon": "facebook", "sub": "Ad form"}, {"label": "Instagram", "icon": "si-instagram", "sub": "Message"}, {"label": "Website", "icon": "ui:globe", "sub": "Contact form"}], "core": {"label": "Nexa", "icon": "ui:nexa"}, "targets": [{"label": "HubSpot", "icon": "si-hubspot", "sub": "Contact created"}, {"label": "WhatsApp", "icon": "whatsapp", "sub": "First reply"}, {"label": "Google Calendar", "icon": "google-calendar", "sub": "Call at 11:30"}, {"label": "Telegram", "icon": "telegram", "sub": "Salesperson told"}]}</script></div>
+        </div>
       </div>
     </div>
   </section>
@@ -666,10 +851,10 @@
               <div class="ui ui-panel ui-apps" data-ui="integrations">
                 <div class="ui-head"><div class="ui-title">Where it works</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 connected</div></div>
                 <ul class="ui-apps__list">
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">Answers customer messages</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
-                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Sends booking reminders</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Writes the daily numbers</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Messages you about each run</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">Answers customers</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Sends reminders</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Writes daily numbers</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Reports each run</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
                 </ul>
               </div>
             </div></div>
@@ -740,6 +925,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>What does an automation cost?</h3><p>It depends on the task. You get the price after the time audit, before any work starts.</p></div>
           <div class="faq__item"><h3>Does Nexa need an IT person on our side?</h3><p>No. We set it up, watch it and fix it. Your team keeps the apps it already uses.</p></div>
+          <div class="faq__item"><h3>What if one of our apps can’t be connected?</h3><p>We check that first, in the time audit. An app without its own connection can often work through its export file or email.</p></div>
           <div class="faq__item"><h3>Does it work in Albanian and Macedonian?</h3><p>Yes, and in English, written and spoken. Macedonian text is checked so it stays standard Macedonian.</p></div>
           <div class="faq__item"><h3>Where does Nexa keep our data?</h3><p>Where you choose: on your own computer or server, or on a server we run in Europe.</p></div>
           <div class="faq__item"><h3>What if the AI gets something wrong?</h3><p>When it is unsure, it asks a person. You decide which replies wait for a yes.</p></div>
@@ -844,7 +1030,7 @@
           <p class="footer__lede">AI systems that do the repeated work.</p>
         </div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#shops">Online shops</a></li><li><a href="#portal">News portal</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Automations</h3><ul><li><a href="#automations">Automations</a></li><li><a href="#process">Process</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Automations</h3><ul><li><a href="#automations">Automations</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#process">Process</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Limits</h3><ul><li><a href="#guardrails">Limits</a></li><li><a href="#faq">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Language</h3><ul><li><a href="sq.html" hreflang="sq" lang="sq">Shqip</a></li><li><a href="mk.html" hreflang="mk" lang="mk">Македонски</a></li></ul></div>
       </div>
@@ -860,5 +1046,11 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module">
+  // "Ask about this idea" carries the idea into the form, unless the visitor has already written something there
+  const task = document.getElementById('f-task'); let put = '';
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-idea]'); if (a && task && (!task.value || task.value === put)) task.value = put = a.dataset.idea; });
+</script>
 </body>
 </html>

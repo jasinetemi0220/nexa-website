@@ -4,6 +4,7 @@
 //   "html": [[englishHtml, translatedHtml], ...]  raw replacements, applied first (links, markup with inline tags)
 //   "text": { "English text": "translation", ... }  whole text nodes and translatable attributes
 //   "head": [[englishHtml, translatedHtml], ...]  optional raw replacements in <head> (fonts)
+// It also copies the front page's bar and footer into privacy.html and credits.html.
 // The script fails on an html pair that matches nothing, and lists every English string left untranslated
 // that is not on the KEEP list (names, numbers and the sample messages that stay in their own language).
 import fs from 'node:fs';
@@ -11,16 +12,22 @@ import fs from 'node:fs';
 const root = new URL('../', import.meta.url);
 const src = fs.readFileSync(new URL('index.html', root), 'utf8');
 const strings = JSON.parse(fs.readFileSync(new URL('strings.json', import.meta.url), 'utf8'));
-const ATTRS = ['aria-label', 'title', 'alt', 'placeholder', 'data-open', 'data-work', 'data-done', 'data-reading', 'data-kind', 'data-msg', 'data-where', 'data-sent', 'content'];
+const ATTRS = ['aria-label', 'title', 'alt', 'placeholder', 'data-open', 'data-work', 'data-done', 'data-reading', 'data-kind', 'data-msg', 'data-where', 'data-sent', 'data-idea', 'content'];
 const KEEP = new Set(['Nexa', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 'AK', 'МТ', 'Марко Т.', 'ED', 'Elena D.', 'IT', 'PDF', 'Word',
   'A keni termin të lirë nesër…', 'Колку чини белење на заби?', 'Përshëndetje, a keni termin të lirë nesër për pastrimin e dhëmbëve?',
   'Po, nesër kemi termine të lira në 10:30 dhe në 16:00. Cilin orar dëshironi?', 'Shqip', 'Македонски', 'Nexa · Viber', 'Дали работите во сабота?',
   'Да, во сабота работиме', 'од 9 до 14 часот', '. Да ви закажам термин?', 'Да, во 10.', 'Ctrl K', 'Enter', '&uarr;', '&darr;', 'WhatsApp', 'Viber',
   'Google Sheets', 'Telegram', 'Re:',
   // the client shops' names and addresses
-  'STOP 79', 'Capital Mall', 'Casa Decor', 'STOP 79, Capital Mall, Casa Decor', 'stop79.mk', 'capitalmall.shop', 'casadecor.mk', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf']);
+  'STOP 79', 'Capital Mall', 'Casa Decor', 'STOP 79, Capital Mall, Casa Decor', 'stop79.mk', 'capitalmall.shop', 'casadecor.mk', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf',
+  // app names in the ideas' diagrams
+  'Booking.com', 'Airbnb', 'Instagram', 'Facebook', 'HubSpot', 'Google Calendar']);
 
-const norm = (s) => s.replace(/\s+/g, ' ').trim();
+// the keys of a diagram's spec that hold words
+const WORDS = ['label', 'sub', 'meta', 'alt', 'group'];
+const norm = (s) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+// a line never ends inside "Calendar-in" or "е-пошта": a word joiner holds the hyphen to the letters after it
+const hold = (s) => s.replace(/(?<=\p{L})-(?=(?:in|un|i|it|në|së|ja|ve)(?!\p{L}))|(?<=(?<!\p{L})[eе])-(?=\p{L})/gu, '-\u2060');
 
 function build(lang) {
   const dict = JSON.parse(fs.readFileSync(new URL(`${lang}.json`, import.meta.url), 'utf8'));
@@ -37,6 +44,12 @@ function build(lang) {
   const parts = h.split(/(<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>)/);
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
+    if (p && p.startsWith('<script type="application/json">')) {
+      // a diagram: translate the words in its spec
+      const spec = JSON.parse(p.slice(p.indexOf('>') + 1, p.lastIndexOf('<')));
+      const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k of Object.keys(o)) { if (WORDS.includes(k) && typeof o[k] === 'string') { if (o[k] in T) { used.add(o[k]); o[k] = T[o[k]]; } } else walk(o[k]); } };
+      walk(spec); parts[i] = `<script type="application/json">${JSON.stringify(spec)}</script>`; continue;
+    }
     if (!p || p.startsWith('<')) {
       // a tag: translate its attributes
       if (p && /^<[a-zA-Z]/.test(p)) parts[i] = p.replace(/(\s)([a-z-]+)="([^"]*)"/g, (m, sp, name, val) => {
@@ -49,7 +62,7 @@ function build(lang) {
     if (key && key in T) {
       used.add(key);
       const lead = p.match(/^\s*/)[0], tail = p.match(/\s*$/)[0];
-      parts[i] = lead + T[key] + tail;
+      parts[i] = lead + hold(T[key]) + tail;
     }
   }
   h = parts.join('');
@@ -61,3 +74,16 @@ function build(lang) {
 }
 
 for (const lang of process.argv.slice(2).length ? process.argv.slice(2) : ['sq', 'mk']) build(lang);
+
+// privacy.html and credits.html carry the front page's bar and footer, their links pointing back to it
+for (const page of ['privacy.html', 'credits.html']) {
+  const file = new URL(page, root);
+  let h = fs.readFileSync(file, 'utf8');
+  for (const [open, close] of [['<header class="nav', '</header>'], ['<footer', '</footer>']]) {
+    const cut = (s) => s.slice(s.indexOf(open), s.indexOf(close) + close.length);
+    const part = cut(src).replace('class="skip-link" href="#top"', 'class="skip-link" href="#TOP"').replaceAll('href="#top"', 'href="index.html"').replace(/href="#([a-z][^"]*)"/g, 'href="index.html#$1"').replace('href="#TOP"', 'href="#top"');
+    h = h.replace(cut(h), () => part);
+  }
+  fs.writeFileSync(file, h);
+}
+console.log('privacy.html, credits.html: bar and footer as on the front page');

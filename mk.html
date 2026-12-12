@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -106,8 +108,10 @@
   .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
   .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app .ui-doc { width: 100%; padding: var(--s-5) 96px var(--s-5) var(--s-5); }
-  .app .ui-doc__page { padding-right: 124px; }
+  .app > .app__pane--open { display: grid; grid-template-columns: minmax(0, 1fr); }   /* the page runs to the foot of the frame */
+  .app .ui-doc { width: 100%; padding: var(--s-5) 96px 0 var(--s-5); }
+  .app .ui-doc__page { padding-right: 140px; }
+  .app .ui-doc__note { right: var(--s-4); }
   @media (max-width: 639px) {
     .app .ui-doc { padding: var(--s-4) var(--s-4) 0; }
     .app .ui-doc__page { padding-right: 20px; }
@@ -127,6 +131,15 @@
     .app > .app__pane--list { display: none; }
     .app > .app__pane + .app__pane { border-top: 0; }
   }
+
+  /* the portal's screen takes its height from the window (the section's screen less the words above it), with a least height so
+     a short window never squeezes it into a strip. Stretching it with flex let Safari draw its rows past the frame. */
+  main > #portal.section > .wrap > .app { flex: none; --rest: 465px; --least: 340px; --most: 760px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100lvh - var(--rest)), var(--most)); }
+  @media (min-width: 640px) { main > #portal.section > .wrap > .app { --rest: 420px; --least: 500px; --most: 900px;
+    height: clamp(var(--least), calc(100vh - var(--rest)), var(--most)); height: clamp(var(--least), calc(100svh - var(--rest)), var(--most)); } }
+  @media (min-width: 1024px) { main > #portal.section > .wrap > .app { --rest: 403px; --least: 380px; --most: 716px; grid-template-rows: minmax(0, 1fr); } }
+  @media (min-width: 1280px) { main > #portal.section > .wrap > .app { --rest: 373px; } }
 
   /* card groups: one panel height each */
   #automations .panel { --p-h: 300px; }
@@ -186,6 +199,13 @@
   #guardrails .panel { --p-h: 600px; }
   #audit .panel { --p-h: 400px; }
   #audit .ui-doc__note { top: auto !important; bottom: 144px; }
+  /* a tall window: the reply and the task field take the room, so the form does not float over an empty half */
+  @media (min-width: 1280px) and (min-height: 840px) {
+    #audit .grid { flex: 1 0 auto; align-items: stretch; }
+    #audit .stack-4 { display: flex; flex-direction: column; }
+    #audit .panel { flex: 1 1 auto; max-height: 600px; }
+    #audit textarea { min-height: 280px; }
+  }
   @media (max-width: 639px) {
     #audit .panel { --p-h: 390px; }
     #audit .ui-doc { padding-right: 0; }
@@ -258,6 +278,42 @@
     .shop > .panel { min-height: 400px; } .shop--lead > .panel { min-height: 440px; }
   }
 
+  /* seven questions on one screen */
+  @media (min-width: 1024px) { #faq .faq > .faq__item { gap: var(--s-1); padding-block: 18px; } #faq .faq > .faq__item:first-child { padding-top: 0; } }
+
+  /* ideas by business: the tabs across the wrap, then the words beside the flow the idea runs through */
+  #ideas .section-head { margin-bottom: var(--s-6); }
+  #ideas .tabs { margin-bottom: var(--s-6); }
+  #ideas .ideas { align-items: stretch; }
+  .idea { display: flex; flex-direction: column; align-items: flex-start; }
+  /* beside the flow every idea keeps its place, so the section stays one height whichever business is chosen */
+  @media (min-width: 1024px) {
+    .ideas__words { display: grid; }
+    .ideas__words > .idea { grid-area: 1 / 1; display: flex !important; }
+    .ideas__words > .idea[hidden] { visibility: hidden; }
+  }
+  @media (min-width: 1280px) { #ideas .ideas__words { grid-column: 1 / span 6; padding-right: var(--s-7); } #ideas .ideas__flow { grid-column: 7 / -1; } }
+  @media (max-width: 1023px) { #ideas .ideas { row-gap: var(--s-6); } }
+  /* the two lists of the bank drawing: on a small laptop their heads keep the name and drop the side word */
+  .ideas__flow .dg-node--system { container-type: inline-size; }
+  .ideas__flow .dg[data-tier="l"] .dg-node--system { --dg-sys-w: inherit; }   /* the width the drawing worked out for this panel */
+  @container (max-width: 190px) { .ideas__flow .dg-sys__head .dg-meta { display: none; } }
+  @media (max-width: 639px) { #ideas .tab { padding-inline: 12px; } }
+  .idea h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.26; letter-spacing: -0.015em; text-wrap: balance; }
+  .idea__how { width: 100%; margin: var(--s-5) 0 0; border-bottom: 1px solid var(--line); }
+  .idea__how > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--s-4); padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .idea__how dt { color: var(--muted); } .idea__how dd { margin: 0; text-wrap: pretty; }
+  .idea__also { margin: var(--s-5) 0 var(--s-2); }
+  .idea__more { display: grid; gap: 6px; margin: 0 0 var(--s-5); padding: 0; list-style: none; }
+  .idea__more li { position: relative; padding-left: 22px; line-height: 1.45; }
+  .idea__more li::before { content: ""; position: absolute; left: 1px; top: .42em; width: 11px; height: 11px;
+    background: linear-gradient(var(--accent), var(--accent)) 50% 50% / 11px 1.5px no-repeat, linear-gradient(var(--accent), var(--accent)) 50% 50% / 1.5px 11px no-repeat; }
+  .idea > .link { margin-top: auto; }
+  #ideas .dg[data-dg-ground~="glow"]::after { background: radial-gradient(ellipse 50% 66% at var(--dg-cx, 50%) var(--dg-cy, 50%), color-mix(in oklab, var(--dg-pulse) 22%, transparent), transparent 100%); }
+  #ideas .ideas__flow { --p-h: 396px; border-radius: var(--r-lg); background: #0a160b; box-shadow: inset 0 0 0 1px var(--line); }
+  /* a tall window: the drawing grows with it, from the window's own height */
+  @media (min-width: 1280px) { #ideas .ideas__flow { --p-h: clamp(396px, 100svh - 556px, 620px); } }
+
   /* the smallest phones: a long Macedonian button label fits its column */
   @media (max-width: 339px) { .btn { padding-inline: 12px; font-size: 15px; } }
 
@@ -265,7 +321,7 @@
   .guard-facts { display: grid; gap: var(--s-3); margin: 0; padding: var(--s-3) 0 0; list-style: none; }
   .guard-facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
 </style>
-<style>.nav__logo, .close__word { font-family: "Familjen Grotesk", system-ui, sans-serif; } .cta-short { display: none; } @media (max-width: 479px) { .nav__actions .cta-long { display: none; } .nav__actions .cta-short { display: inline; } }</style>
+<style>.nav__logo, .close__word { font-family: "Familjen Grotesk", system-ui, sans-serif; } .cta-short { display: none; } @media (max-width: 479px), (min-width: 1024px) and (max-width: 1279px) { .nav__actions .cta-long { display: none; } .nav__actions .cta-short { display: inline; } } @media (min-width: 1024px) and (max-width: 1179px) { #ideas .tabs { max-width: 660px; } }</style>
 </head>
 <body>
 <!-- type: software (an AI automation studio selling its own systems)
@@ -297,13 +353,15 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">За вашиот тим</p>
-              <a href="#automations">Автоматизации<span>Фактури, тендери, извештаи, одговори</span></a>
+              <a href="#automations">Автоматизации<span>Фактури, одговори, потсетници, извештаи</span></a>
+              <a href="#ideas">Идеи според дејност<span>Продавници, ординации, сметководители, хотели</span></a>
               <a href="#guardrails">Граници<span>Буџет, одобрување, известувања</span></a>
             </div>
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#automations">Автоматизации</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ideas">Идеи</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">Процес</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Прашања</a></div>
     </nav>
@@ -382,7 +440,7 @@
               <div class="ui-win__main">
                 <div class="ui-win__cols" aria-hidden="true"><span>Вест</span><span>Извори</span><span>Статус</span><span>Прва</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">5</span><span class="ui-win__who">Снегот го затвора патот за Маврово</span><span class="ui-win__sub">5 од 6 канали · 4 портали</span><span class="ui-win__st is-you" data-st>Фактите се разликуваат</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">5</span><span class="ui-win__who">Снегот го затвора патот за Маврово</span><span class="ui-win__sub">5 од 6 канали · 4 портали</span><span class="ui-win__st is-you" data-st>Различни факти</span><span class="ui-win__age">18:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">6</span><span class="ui-win__who">Предупредување за загаден воздух</span><span class="ui-win__sub">6 од 6 канали · 7 портали</span><span class="ui-win__st" data-st>Ново</span><span class="ui-win__age">18:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">4</span><span class="ui-win__who">Цените на горивата од вторник</span><span class="ui-win__sub">4 од 6 канали · 3 портали</span><span class="ui-win__st" data-st>Ново</span><span class="ui-win__age">19:00</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">3</span><span class="ui-win__who">Се отвора ново детско одделение</span><span class="ui-win__sub">3 од 6 канали</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">19:30</span></li>
@@ -391,6 +449,9 @@
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">4</span><span class="ui-win__who">Се отвора новогодишниот базар</span><span class="ui-win__sub">4 од 6 канали · 2 портали</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">19:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">3</span><span class="ui-win__who">Празничен возен ред</span><span class="ui-win__sub">3 од 6 канали</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">18:30</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">2</span><span class="ui-win__who">Работи на водоводот кај обиколницата</span><span class="ui-win__sub">2 од 6 канали · 1 портал</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">19:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">3</span><span class="ui-win__who">Пристигнаа вакцините против грип</span><span class="ui-win__sub">3 од 6 канали</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">19:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">2</span><span class="ui-win__who">Библиотеката работи и во недела</span><span class="ui-win__sub">2 од 6 канали</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">18:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">2</span><span class="ui-win__who">Почнува скијачката сезона</span><span class="ui-win__sub">2 од 6 канали · 1 портал</span><span class="ui-win__st is-done" data-st>Во прегледот</span><span class="ui-win__age">19:00</span></li>
                 </ul>
               </div>
             </div>
@@ -407,9 +468,15 @@
               <div class="ui-doc__text">Објавено на 5 од 6 канали и 4 портали. Секој прилог се отвора во минутата кога почнува.</div>
               <div class="ui-doc__text">2. Предупредување за загаден воздух во Скопје и Тетово, со совети за училиштата и за работата на отворено.</div>
               <div class="ui-doc__text">3. Цените на горивата се менуваат во вторник по неделната одлука на регулаторот.</div>
+              <div class="ui-doc__text">4. Новото детско одделение ги прима првите пациенти во понеделник.</div>
+              <div class="ui-doc__text">5. Средните училишта ги добија датумите на испитите за второто полугодие.</div>
+              <div class="ui-doc__text">6. Репрезентацијата го објави составот за пролетните натпревари.</div>
+              <div class="ui-doc__text">7. Новогодишниот базар се отвора во сабота на главниот плоштад.</div>
+              <div class="ui-doc__text">8. Од 28 декември возовите сообраќаат по празничен возен ред.</div>
+              <div class="ui-doc__text">9. Поради работи на водоводот, една лента на обиколницата е затворена до петок.</div>
             </article>
             <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Фактите се разликуваат</span></div>
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Различни факти</span></div>
               <div class="ui-doc__msg" data-doc-msg>Два канали велат 40 см снег; еден вели 25 см.</div>
               <div class="ui-doc__where" data-doc-where>Вечерни вести, 18:30 и 19:30</div>
             </aside>
@@ -507,11 +574,11 @@
                   <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 внесени фактури</span></div>
                   <ul class="ui-files__grid">
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Фактура 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Сметка за гориво</span><span class="ui-file__kind">Фотографија од WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Сметка за телефон, ноември</span><span class="ui-file__kind">Прилог од Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Кирија за канцеларија, декември.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Сметка за гориво</span><span class="ui-file__kind">Слика од WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Телефон, ноември</span><span class="ui-file__kind">Прилог од Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Кирија, декември.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                     <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Тонер за печатач</span><span class="ui-file__kind">Прилог од Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Главна книга 2026.xlsx</span><span class="ui-file__kind">Excel, додадени 6 реда</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Книга 2026.xlsx</span><span class="ui-file__kind">Excel, додадени 6 реда</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                   </ul>
                 </div>
               </div></div>
@@ -545,15 +612,15 @@
       </div>
       <div class="grid">
         <article class="card card--row card--open span-4 m-nolift">
-          <h3>Наоѓа тендери за вашиот тим</h3>
-          <p>Секое утро ги чита новите јавни тендери и ви ги праќа оние од вашата дејност.</p>
+          <h3>Ги потсетува клиентите што не платиле</h3>
+          <p>Кога на фактурата ќе ѝ помине рокот, клиентот добива учтива порака. Потсетниците запираат штом ќе стигне уплатата.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="33" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:max(24px, 100% - 270px);--ay-sm:24px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Нов тендер: канцелариски мебел<time>07:00</time></span><span class="ui-note__body">Општина, 3 дела, рок 22 дек.</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Отвори</span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">ИТ</span><span class="ui-note__text"><span class="ui-note__title">Нов тендер: ИТ поддршка<time>07:00</time></span><span class="ui-note__body">Јавна болница, 1 дел, рок 29 дек.</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Прочитани нови тендери: 41<time>07:00</time></span><span class="ui-note__body">2 одговараат на вашата дејност</span></span></li>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Потсетник, фактура 311<time>09:00</time></span><span class="ui-note__body">18.400 ден., 14 дена доцнење</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Отвори</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Фактура 318 е платена<time>08:41</time></span><span class="ui-note__body">24.800 ден., потсетниците запреа</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">7 потсетници неделава<time>Пон</time></span><span class="ui-note__body">5 се веќе платени</span></span></li>
                 </ul>
               </div>
             </div></div>
@@ -563,7 +630,7 @@
           <h3>Ги праќа вчерашните бројки во 07:00</h3>
           <p>Продажба, резервации и трошоци за реклами од вашите апликации, во една порака пред да почне денот.</p>
           <div class="panel" data-fx="silk-folds" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
-            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:max(24px, 100% - 330px)">
+            <div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:420px;--ax:24px;--ay:max(24px, 100% - 330px)">
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="164" data-to="184" data-suffix=".300 ден.">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">Продажба вчера</span><span class="ui-stat__range">Среда<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
@@ -598,15 +665,133 @@
                 </div>
                 <div class="ui-search__group">Документи</div>
                 <ul class="ui-search__list" data-search-list>
-                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Правилник за <b>одмор</b>, член 3: 24 <b>дена</b></span><span class="ui-search__m">PDF</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Договор за вработување, член за <b>одмор</b></span><span class="ui-search__m">Word</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Re: План за <b>одмори</b> во јануари</span><span class="ui-search__m">Е-пошта</span></li>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Одмор</b>, член 3: 24 <b>дена</b></span><span class="ui-search__m">PDF</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Договор, член за <b>одмор</b></span><span class="ui-search__m">Word</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Re: <b>Одмори</b> во јануари</span><span class="ui-search__m">Е-пошта</span></li>
                 </ul>
                 <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> за движење</span><span><kbd>Enter</kbd> за отворање</span></div>
               </div>
             </div></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ideas" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ideas-h">Идеи за вашиот бизнис. <span class="muted">AI сам само чита и пишува. Го поврзуваме со курирот, банката и календарот, па ја завршува работата.</span></h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Вид дејност">
+        <button class="tab" type="button" role="tab" id="tab-shops" aria-controls="idea-shops flow-shops" aria-selected="true">Онлајн продавници</button>
+        <button class="tab" type="button" role="tab" id="tab-clinics" aria-controls="idea-clinics flow-clinics" aria-selected="false">Ординации и салони</button>
+        <button class="tab" type="button" role="tab" id="tab-accountants" aria-controls="idea-accountants flow-accountants" aria-selected="false">Сметководители</button>
+        <button class="tab" type="button" role="tab" id="tab-hotels" aria-controls="idea-hotels flow-hotels" aria-selected="false">Хотели и ресторани</button>
+        <button class="tab" type="button" role="tab" id="tab-wholesalers" aria-controls="idea-wholesalers flow-wholesalers" aria-selected="false">Големопродажба</button>
+        <button class="tab" type="button" role="tab" id="tab-sales" aria-controls="idea-sales flow-sales" aria-selected="false">Продажни тимови</button>
+      </div>
+      <div class="grid grid--top ideas">
+        <div class="span-5 ideas__words">
+          <div class="idea" role="tabpanel" id="idea-shops" aria-labelledby="tab-shops">
+            <h3>Нарачки што сами закажуваат курир</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>Ги чита името, адресата и производите од разговорот</dd></div>
+              <div><dt>Поврзуваме</dt><dd>Instagram, курирот, табелата со залиха, Viber</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Ја споредува секоја исплата од курирот со вашите нарачки</li>
+              <li>Ги ажурира вашите цени според Excel табелата на добавувачот</li>
+              <li>Бара оценка по секоја испорака</li>
+              <li>Одговара на „каде ми е пратката?“ според следењето на курирот</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Нарачки што сами закажуваат курир">Прашајте за оваа идеја</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-clinics" aria-labelledby="tab-clinics" hidden>
+            <h3>Откажани термини што повторно се пополнуваат</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>Разбира „не можам да дојдам утре“ на три јазици</dd></div>
+              <div><dt>Поврзуваме</dt><dd>WhatsApp, Google Calendar, листата на чекање, Viber</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Го праќа формуларот пред првата посета</li>
+              <li>На пропуштен повик одговара со порака</li>
+              <li>Ги поканува клиентите кога е време за следната посета</li>
+              <li>Закажува термини од пораките на Instagram</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Откажани термини што повторно се пополнуваат">Прашајте за оваа идеја</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-accountants" aria-labelledby="tab-accountants" hidden>
+            <h3>Уплати од банка поврзани со фактурите</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>Ја чита целта на дознака, како и да е напишана</dd></div>
+              <div><dt>Поврзуваме</dt><dd>Изводот од банка, сметководствената апликација, е-⁠поштата</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Од секој клиент ги бара документите што недостасуваат</li>
+              <li>Ги праќа фактурите во е-⁠Фактура и го архивира одговорот</li>
+              <li>Секој документ го става во папката на вистинскиот клиент</li>
+              <li>Го потсетува секој клиент пред даночен рок</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Уплати од банка поврзани со фактурите">Прашајте за оваа идеја</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-hotels" aria-labelledby="tab-hotels" hidden>
+            <h3>Резервации од сите канали во еден календар</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>Ги чита датумите, гостите и желбите од пораки и повици</dd></div>
+              <div><dt>Поврзуваме</dt><dd>Booking.com, Airbnb, Instagram, Google Calendar</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Праќа упатство за пријавување еден ден пред доаѓањето</li>
+              <li>Нарачува набавки според продажбата од минатата недела</li>
+              <li>На сопственикот му го праќа дневниот промет при затворање</li>
+              <li>Ја праќа шифрата за вратата штом ќе се плати престојот</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Резервации од сите канали во еден календар">Прашајте за оваа идеја</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-wholesalers" aria-labelledby="tab-wholesalers" hidden>
+            <h3>Нарачки од Viber запишани во вашиот ERP</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>„Пет кутии млеко“ ги претвора во шифри на производи</dd></div>
+              <div><dt>Поврзуваме</dt><dd>Viber, вашиот ERP, печатачот во магацинот</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Подготвува нова нарачка кога залихата е при крај</li>
+              <li>Ја планира рутата на секое комбе според нарачките за денот</li>
+              <li>Ве предупредува кога купувач ќе го надмине кредитниот лимит</li>
+              <li>Ја праќа фактурата штом ќе се потпише испораката</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Нарачки од Viber запишани во вашиот ERP">Прашајте за оваа идеја</a>
+          </div>
+          <div class="idea" role="tabpanel" id="idea-sales" aria-labelledby="tab-sales" hidden>
+            <h3>Контакти од реклами, одговорени штом ќе пристигнат</h3>
+            <dl class="idea__how">
+              <div><dt>AI прави</dt><dd>Го пишува првиот одговор на јазикот на клиентот</dd></div>
+              <div><dt>Поврзуваме</dt><dd>Facebook, вашиот CRM, WhatsApp, Google Calendar</dd></div>
+            </dl>
+            <p class="idea__also muted">Можеме да изградиме и</p>
+            <ul class="idea__more">
+              <li>Снимен разговор го претвора во белешки во CRM</li>
+              <li>Подготвува понуда според вашиот ценовник</li>
+              <li>Повторно им пишува на контактите што замолкнале</li>
+              <li>Покажува која реклама ја донела секоја продажба</li>
+            </ul>
+            <a class="link" href="#audit" data-idea="Контакти од реклами, одговорени штом ќе пристигнат">Прашајте за оваа идеја</a>
+          </div>
+        </div>
+        <div class="panel span-7 ideas__flow">
+          <div class="dg" id="flow-shops" data-diagram><script type="application/json">{"layout":"lanes","alt":"Нарачка напишана на Instagram стигнува до Nexa, која ја печати етикетата за курирот, ја ажурира залихата и на клиентот му праќа линк за следење на Viber.","ground":"glow dots","input":{"label":"Нова нарачка","icon":"si-instagram","sub":"Порака, 14:02"},"core":{"label":"Nexa","icon":"ui:nexa"},"lanes":[{"label":"Испечатена етикета","icon":"ui:truck","done":true,"sub":"Подигање во 16:00"},{"label":"Ажурирана залиха","icon":"google-sheets","done":true,"sub":"12 → 9 парчиња"},{"label":"Линк за следење","icon":"viber","done":true,"sub":"До клиентот"}]}</script></div>
+          <div class="dg" id="flow-clinics" data-diagram hidden><script type="application/json">{"layout":"free","alt":"Клиент откажува на WhatsApp, терминот се ослободува во Google Calendar, се нуди на листата на чекање преку Viber и го добива првиот што ќе прифати.","ground":"glow dots","nodes":[{"id":"a","label":"Откажана посета","icon":"whatsapp","sub":"Порака, 14:02","at":[0.2,0.27],"atCompact":[0.5,0.13]},{"id":"b","label":"Ослободен термин","icon":"google-calendar","sub":"Петок, 10:30","at":[0.77,0.27],"atCompact":[0.5,0.38]},{"id":"c","label":"Понуден на листата","icon":"viber","sub":"3 клиенти, 14:03","at":[0.77,0.73],"atCompact":[0.5,0.63]},{"id":"d","label":"Терминот е пополнет","icon":"ui:calendar-check","sub":"Во 14:11","done":true,"at":[0.24,0.73],"atCompact":[0.5,0.88]}],"edges":[{"from":"a","to":"b"},{"from":"b","to":"c"},{"from":"c","to":"d"}]}</script></div>
+          <div class="dg" id="flow-accountants" data-diagram hidden><script type="application/json">{"layout":"sync","alt":"Три уплати од изводот, со рачно напишана цел на дознака, се поврзуваат со три отворени фактури.","ground":"glow dots","left":{"label":"Банка","icon":"ui:landmark","meta":"денес","rows":[{"label":"„фак 318“","meta":"24.800"},{"label":"„ноември“","meta":"9.150"},{"label":"„ост. 325“","meta":"61.000"}]},"link":{"label":"Поврзано","icon":"ui:check"},"right":{"label":"Фактури","icon":"xlsx","meta":"отворени","rows":[{"label":"Бр. 318","meta":"24.800"},{"label":"Бр. 321","meta":"9.150"},{"label":"Бр. 325","meta":"61.000"}]}}</script></div>
+          <div class="dg" id="flow-hotels" data-diagram hidden><script type="application/json">{"layout":"fanin","alt":"Резервациите од Booking.com, Airbnb, Instagram и телефонот се собираат во еден календар, а рецепцијата добива порака на Telegram.","ground":"glow dots","sources":[{"label":"Booking.com","icon":"si:bookingdotcom","sub":"2 ноќевања"},{"label":"Airbnb","icon":"airbnb","sub":"Петок–недела"},{"label":"Instagram","icon":"si-instagram","sub":"Маса за 6"},{"label":"Повик","icon":"ui:phone","sub":"Вечерва, 20:00"}],"target":{"label":"Еден календар","icon":"google-calendar"},"then":{"label":"Рецепција","icon":"telegram"}}</script></div>
+          <div class="dg" id="flow-wholesalers" data-diagram hidden><script type="application/json">{"layout":"tree","alt":"Нарачка пратена на Viber се разгранува на залиха, кредитен лимит и магацин, и секој чекор се завршува по ред.","ground":"glow dots","root":{"label":"Нарачка","icon":"viber","children":[{"label":"Залиха","icon":"ui:package","children":[{"label":"Резервирани 5","done":true}]},{"label":"Кредит","icon":"ui:credit-card","children":[{"label":"Под лимитот","done":true}]},{"label":"Магацин","icon":"ui:warehouse","children":[{"label":"Испечатен налог","done":true},{"label":"Комбе 2, 08:00","done":true}]}]}}</script></div>
+          <div class="dg" id="flow-sales" data-diagram hidden><script type="application/json">{"layout":"bowtie","alt":"Контактите од Facebook, Instagram и веб-страницата стигнуваат до Nexa, која го создава контактот во HubSpot, одговара на WhatsApp, закажува разговор и го известува продавачот.","ground":"glow dots","sources":[{"label":"Facebook","icon":"facebook","sub":"Формулар од реклама"},{"label":"Instagram","icon":"si-instagram","sub":"Порака"},{"label":"Веб-страница","icon":"ui:globe","sub":"Формулар за контакт"}],"core":{"label":"Nexa","icon":"ui:nexa"},"targets":[{"label":"HubSpot","icon":"si-hubspot","sub":"Создаден контакт"},{"label":"WhatsApp","icon":"whatsapp","sub":"Прв одговор"},{"label":"Google Calendar","icon":"google-calendar","sub":"Разговор во 11:30"},{"label":"Telegram","icon":"telegram","sub":"Известен продавач"}]}</script></div>
+        </div>
       </div>
     </div>
   </section>
@@ -627,7 +812,7 @@
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:max(24px, 50% - 150px);--ay-sm:24px" data-ui-loop>
               <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Анализа на времето · рецепција</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 од 5 измерени</div></div>
+                <div class="ui-checks__head"><div class="ui-title">Анализа · рецепција</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 од 5 измерени</div></div>
                 <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
                 <ul class="ui-checks__list">
                   <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Одговори на Instagram и Viber, 9 ч</span></li>
@@ -647,7 +832,7 @@
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:max(24px, 50% - 150px);--ay-sm:24px">
               <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Што смее да прави сам</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 од 4 вклучени</div></div>
+                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Што смее сам</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 од 4 вклучени</div></div>
                 <ul class="ui-toggles__list">
                   <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Одговарај на прашања за термини</span><span class="ui-tg__sub">Од вашиот календар и ценовник</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Одговарај на прашања за термини" tabindex="-1"><i></i></button></li>
                   <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Закажувај слободен термин</span><span class="ui-tg__sub">Потврдува со порака</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Закажувај слободен термин" tabindex="-1"><i></i></button></li>
@@ -667,10 +852,10 @@
               <div class="ui ui-panel ui-apps" data-ui="integrations">
                 <div class="ui-head"><div class="ui-title">Каде работи</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 поврзани</div></div>
                 <ul class="ui-apps__list">
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">Одговара на пораки од клиенти</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
-                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Праќа потсетници за термини</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Ги запишува дневните бројки</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ве известува за секое извршување</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">Одговара на клиенти</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Праќа потсетници</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Внесува бројки</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Известува секој пат</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Поврзано</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Поврзи</span></button></span></li>
                 </ul>
               </div>
             </div></div>
@@ -741,6 +926,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Колку чини една автоматизација?</h3><p>Зависи од задачата. Цената ја добивате по анализата на времето, пред да почне каква било работа.</p></div>
           <div class="faq__item"><h3>Дали на Nexa ѝ треба ИТ лице од наша страна?</h3><p>Не. Ние го поставуваме, го следиме и го поправаме. Вашиот тим ги задржува апликациите што веќе ги користи.</p></div>
+          <div class="faq__item"><h3>Што ако некоја наша апликација не може да се поврзе?</h3><p>Тоа го проверуваме прво, во анализата на времето. Апликација без сопствена врска често може да работи преку извезена датотека или е-⁠пошта.</p></div>
           <div class="faq__item"><h3>Дали работи на албански и македонски?</h3><p>Да, и на англиски, пишано и говорно. Македонскиот текст се проверува за да остане на стандарден македонски јазик.</p></div>
           <div class="faq__item"><h3>Каде ги чува Nexa нашите податоци?</h3><p>Каде што ќе изберете: на ваш компјутер или сервер, или на сервер што го одржуваме ние во Европа.</p></div>
           <div class="faq__item"><h3>Што ако AI згреши?</h3><p>Кога не е сигурен, прашува човек. Вие одлучувате кои одговори чекаат ваше одобрување.</p></div>
@@ -767,7 +953,7 @@
           <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:48px;--ay-sm:24px">
             <div class="ui ui-notify" data-ui="notify">
               <ul class="ui-notify__list" data-notify-list>
-                <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Месечниот буџет за AI е потрошен<time>14:02</time></span><span class="ui-note__body">30 од 30 €, паузирано додека не го зголемите</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Зголеми</span></li>
+                <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Месечниот буџет за AI е потрошен<time>14:02</time></span><span class="ui-note__body">30 од 30 €, паузирано</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Зголеми</span></li>
                 <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Проверката помина<time>14:00</time></span><span class="ui-note__body">Последниот одговор е испратен пред 2 минути</span></span></li>
                 <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Чека ваше одобрување<time>13:48</time></span><span class="ui-note__body">Клиент бара 10% попуст за чистење</span></span></li>
                 <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10v8H3z"/><path d="M5.5 4.5V3h5v1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Ноќната копија е зачувана<time>03:30</time></span><span class="ui-note__body">Се чуваат копиите од последните 14 дена</span></span></li>
@@ -785,7 +971,7 @@
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="audit-h">Закажете анализа на времето</h2>
-          <p class="t-lead">Кажете ни ја задачата што вашиот тим најмногу ја повторува. Ќе ви одговориме по е-пошта што би автоматизирале прво.</p>
+          <p class="t-lead">Кажете ни ја задачата што вашиот тим најмногу ја повторува. Ќе ви одговориме по е-⁠пошта што би автоматизирале прво.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:460px;--ax:24px;--ay:32px;--ay-sm:16px" data-ui-loop>
               <div class="ui ui-doc" data-ui="doc">
@@ -812,7 +998,7 @@
               <p class="field__error" id="f-name-err" hidden>Напишете го вашето име.</p></div>
             <div class="field"><label for="f-email">Е-пошта</label>
               <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Напишете адреса на е-пошта со @, на пример ime@firma.mk.</p></div>
+              <p class="field__error" id="f-email-err" hidden>Напишете адреса на е-⁠пошта со @, на пример ime@firma.mk.</p></div>
             <div class="field field--full"><label for="f-company">Компанија</label>
               <input id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="f-company-err">
               <p class="field__error" id="f-company-err" hidden>Напишете го името на компанијата или тимот.</p></div>
@@ -845,7 +1031,7 @@
           <p class="footer__lede">AI системи што ја вршат работата што се повторува.</p>
         </div>
         <div class="span-2 footer__col"><h3>Проекти</h3><ul><li><a href="#shops">Онлајн продавници</a></li><li><a href="#portal">Портал за вести</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Автоматизации</h3><ul><li><a href="#automations">Автоматизации</a></li><li><a href="#process">Процес</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Автоматизации</h3><ul><li><a href="#automations">Автоматизации</a></li><li><a href="#ideas">Идеи</a></li><li><a href="#process">Процес</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Граници</h3><ul><li><a href="#guardrails">Граници</a></li><li><a href="#faq">Прашања</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Јазик</h3><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="sq.html" hreflang="sq" lang="sq">Shqip</a></li></ul></div>
       </div>
@@ -861,6 +1047,12 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module">
+  // "Ask about this idea" carries the idea into the form, unless the visitor has already written something there
+  const task = document.getElementById('f-task'); let put = '';
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-idea]'); if (a && task && (!task.value || task.value === put)) task.value = put = a.dataset.idea; });
+</script>
 <script>(()=>{const L={'Pause animation':'Паузирај ја анимацијата','Play animation':'Пушти ја анимацијата'};const f=b=>{const a=b.getAttribute('aria-label');if(L[a]){b.setAttribute('aria-label',L[a]);b.title=L[a];}};new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.classList&&m.target.classList.contains('loop-pause'))f(m.target);}else for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList.contains('loop-pause'))f(n);n.querySelectorAll('.loop-pause').forEach(f);}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});})();</script>
 </body>
 </html>
