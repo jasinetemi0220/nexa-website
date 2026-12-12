@@ -16,7 +16,9 @@ const KEEP = new Set(['Nexa', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 
   'A keni termin të lirë nesër…', 'Колку чини белење на заби?', 'Përshëndetje, a keni termin të lirë nesër për pastrimin e dhëmbëve?',
   'Po, nesër kemi termine të lira në 10:30 dhe në 16:00. Cilin orar dëshironi?', 'Shqip', 'Македонски', 'Nexa · Viber', 'Дали работите во сабота?',
   'Да, во сабота работиме', 'од 9 до 14 часот', '. Да ви закажам термин?', 'Да, во 10.', 'Ctrl K', 'Enter', '&uarr;', '&darr;', 'WhatsApp', 'Viber',
-  'Google Sheets', 'Telegram', 'Re:', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf']);
+  'Google Sheets', 'Telegram', 'Re:',
+  // the client shops' names and addresses
+  'STOP 79', 'Capital Mall', 'Casa Decor', 'STOP 79, Capital Mall, Casa Decor', 'stop79.mk', 'capitalmall.shop', 'casadecor.mk', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf']);
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 

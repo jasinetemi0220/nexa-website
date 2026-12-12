@@ -187,6 +187,73 @@
     .mz-figures .t-stat { font-size: 28px; }
   }
   @media (max-width: 639px) { #guardrails .panel { --p-h: 360px; } }
+  /* the shops we built: a split each (words on the container's left line, the shop on the page's split line), its home
+     page in a browser window on a lit stage, the phone version over it; pointing at a shop lifts its stage and scrolls
+     the page inside its window */
+  #shops .shop-rows { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: 48px; }
+  .shop > .panel { align-self: stretch; border-radius: var(--r-lg); transition: transform 180ms cubic-bezier(.2, .7, .2, 1), box-shadow 180ms; }
+  .shop__brand { margin-bottom: var(--s-4); }
+  .shop__logo { display: block; width: auto; }
+  .shop__logo--stop { height: 28px; } .shop__logo--capital { height: 34px; }
+  .shop__logo--casa { box-sizing: border-box; height: 40px; padding: 4px 6px; border-radius: 8px; background: #fff; }
+  .shop__text h3 { margin: 0; font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+  .shop__text p { margin: var(--s-2) 0 0; max-width: 44ch; font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
+  .shop__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-4); }
+  /* each shop's fact sheet stands on its stage's bottom line */
+  .shop__text { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+  .shop__facts { width: 100%; margin: auto 0 0; padding-top: var(--s-5); }
+  .shop__facts > div { display: flex; justify-content: space-between; gap: var(--s-4); padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--t-body); line-height: 1.4; }
+  .shop__facts > div:last-child { padding-bottom: 0; }
+  .shop__facts dt { color: var(--muted); } .shop__facts dd { margin: 0; text-align: right; color: var(--ink); }
+  .shop-win { display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: #fff; color: #172117;
+              box-shadow: 0 0 0 1px rgb(15 31 16 / .1), 0 28px 60px -30px rgb(15 31 16 / .55); }
+  .shop-win__bar { flex: none; display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 14px; border-bottom: 1px solid rgb(15 31 16 / .08); background: #f6f7f5; }
+  .shop-win__bar .d-win__dots i { background: #d8ddd6; }
+  .shop-win__url { flex: 0 1 260px; margin: 0 auto; padding: 0 12px; height: 22px; display: grid; place-items: center; border-radius: 6px;
+                   background: #fff; box-shadow: inset 0 0 0 1px rgb(15 31 16 / .08); font: 400 13px/1 var(--font-text); color: #5b665b; }
+  .shop-win__view { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #fff; }
+  .shop-win__view picture { display: contents; }
+  .shop-win__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: object-position 1.1s cubic-bezier(.4, 0, .2, 1); }
+  .shop-phone { box-sizing: border-box; width: 150px; aspect-ratio: 390 / 844; padding: 5px; border-radius: 26px; background: #111a12;
+                box-shadow: 0 0 0 1px rgb(255 255 255 / .12) inset, 0 26px 50px -22px rgb(15 31 16 / .6); }
+  .shop--lead .shop-phone { width: 196px; border-radius: 33px; padding: 6px; } .shop--lead .shop-phone img { border-radius: 27px; }
+  .shop-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 21px; }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion="off"]) .shop:is(:hover, :focus-within) > .panel { transform: translateY(var(--m-lift, -2px)); box-shadow: 0 18px 40px -20px rgb(0 0 0 / .6); }
+    .shop:is(:hover, :focus-within) .shop-win__view img { object-position: 0 100%; transition: object-position 7s cubic-bezier(.45, .05, .35, 1); }
+    /* its link answers too, so it is clear where a click on the picture goes */
+    html:not([data-motion="off"]) .shop:hover .shop__links > .link { background-size: calc(100% - 1em - var(--s-2)) 1px, calc(100% - 1em - var(--s-2)) 1px; background-position: 0 100%, 0 100%; }
+    html:not([data-motion="off"]) .shop:hover .shop__links > .link::after { transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .shop > .panel, .shop-win__view img { transition: none; } .shop:is(:hover, :focus-within) .shop-win__view img { object-position: 0 0; } .shop:is(:hover, :focus-within) > .panel { transform: none; } }
+  /* under 1280 the phone is smaller, so each page's headline stays clear of it */
+  @media (max-width: 1279px) {
+    .shop-phone { width: 112px; padding: 4px; border-radius: 20px; --bx: 16px !important; --by: -56px !important; }
+    .shop-phone img { border-radius: 16px; }
+    .shop--lead .shop-phone { width: 148px; padding: 5px; border-radius: 25px; } .shop--lead .shop-phone img { border-radius: 20px; }
+  }
+  /* a tablet keeps the words beside the shop, so the section stays two screens */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #shops .shop > .shop__text { grid-column: auto / span 5; }
+    #shops .shop > .panel { grid-column: auto / span 7; }
+    #shops .shop--lead { flex: 1 1 auto; min-height: 0; }
+    .shop .at-corner { --ax: 24px !important; }
+  }
+  @media (max-width: 767px) {
+    #shops > .wrap, #shops .shop-rows { display: flex; flex-direction: column; row-gap: var(--s-7); }
+    .shop { row-gap: var(--s-5); }
+    .shop > .panel { min-height: 360px; } .shop--lead > .panel { min-height: 480px; }
+  }
+  /* a phone: the window shows the shop's own phone version, whole */
+  @media (max-width: 639px) {
+    .shop > .panel .shop-phone { display: none; }
+    .shop .at-corner { width: auto !important; }
+    .shop > .panel { min-height: 400px; } .shop--lead > .panel { min-height: 440px; }
+  }
+
+  /* the smallest phones: a long Macedonian button label fits its column */
+  @media (max-width: 339px) { .btn { padding-inline: 12px; font-size: 15px; } }
+
   .guard-facts li { text-wrap: pretty; }
   .guard-facts { display: grid; gap: var(--s-3); margin: 0; padding: var(--s-3) 0 0; list-style: none; }
   .guard-facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
@@ -200,7 +267,8 @@
      palette forest-pale-lime, type familjen, ground sage
      effect: fluted-glass in the hero window; card grounds: silk-folds (automations)
      moments: liquid-type (#process, the statement headline over the steps), counter-rolls (#montazhi, the pilot's figures, last row)
-     diagrams: lanes-free approval in #guardrails -->
+     diagrams: lanes-free approval in #guardrails
+     client work: #shops, the three live shops' own home pages (our captures, assets/work), scrolled inside their windows on hover -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -215,6 +283,10 @@
               <p class="t-label">Sistemet tona</p>
               <a href="#portal">Portal lajmesh<span>Lexon lajmet e mbrëmjes në TV</span></a>
               <a href="#montazhi">Montazhi<span>Monton video lajmesh përmes bisedës</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Projekte për klientë</p>
+              <a href="#shops">Dyqane online<span>STOP 79, Capital Mall, Casa Decor</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Për ekipin tuaj</p>
@@ -340,6 +412,78 @@
     </div>
   </section>
 
+  <section class="section g2" id="shops" aria-labelledby="shops-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="shops-h">Dyqanet online që ndërtuam. <span class="muted">Në to shesin tri biznese në Maqedoninë e Veriut.</span></h2>
+        </div>
+        <article class="grid grid--top shop shop--lead">
+            <div class="span-5 shop__text">
+              <div class="shop__brand"><img class="shop__logo shop__logo--stop" src="assets/work/stop79-logo.svg" alt="STOP 79" width="146" height="28" loading="lazy"></div>
+              <h3>Një dyqan i tërë për shtëpinë, online</h3>
+              <p>Parfume, kozmetikë, porcelan dhe lodra në një vend, me dërgesë në gjithë Maqedoninë e Veriut.</p>
+              <div class="shop__links"><a class="link" href="https://stop79.mk/" target="_blank" rel="noopener">Vizitoni stop79.mk</a></div>
+              <dl class="shop__facts"><div><dt>Reparte</dt><dd>13</dd></div><div><dt>Produkte në stok</dt><dd>440+</dd></div><div><dt>Gjuhët</dt><dd>Maqedonisht, shqip</dd></div><div><dt>Pagesa</dt><dd>Në dorëzim</dd></div></dl>
+            </div>
+            <a class="panel span-6 start-7" href="https://stop79.mk/" target="_blank" rel="noopener" tabindex="-1" aria-label="Faqja kryesore e STOP 79: repartet nga parfumet te porcelani, pastaj enë të zgjedhura me çmime" data-fx="silk-folds" data-fx-seed="41" data-fx-palette='{"bg":"#e3cfc9","surface":"#efe2dd","ink":"#2b2121","accent":"#a8545a"}'>
+              <div class="stage">
+                <div class="at-corner to-edge" style="--ax:40px;--ay:40px;width:calc(100% + 24px)">
+                  <div class="ui shop-win">
+                    <div class="shop-win__bar" aria-hidden="true"><span class="d-win__dots"><i></i><i></i><i></i></span><span class="shop-win__url">stop79.mk</span></div>
+                    <div class="shop-win__view"><picture><source media="(max-width: 639px)" srcset="assets/work/stop79-phone-620.webp 620w, assets/work/stop79-phone-780.webp 780w" sizes="calc(100vw - 80px)" width="780" height="1688"><img src="assets/work/stop79-800.webp" srcset="assets/work/stop79-800.webp 800w, assets/work/stop79-1600.webp 1600w" sizes="(min-width: 1024px) 652px, (min-width: 768px) 480px, 92vw" width="800" height="1333" decoding="async" alt="" loading="lazy"></picture></div>
+                  </div>
+                </div>
+                <div class="at-over shop-phone" style="--bx:32px;--by:-56px"><img src="assets/work/stop79-phone-300.webp" srcset="assets/work/stop79-phone-300.webp 300w, assets/work/stop79-phone-620.webp 620w" sizes="184px" width="300" height="649" decoding="async" alt="" loading="lazy"></div>
+              </div>
+            </a>
+        </article>
+      </div>
+      <div class="group shop-rows">
+        <article class="grid grid--top shop">
+          <div class="span-5 shop__text">
+            <div class="shop__brand"><img class="shop__logo shop__logo--capital" src="assets/work/capital-logo.png" alt="Capital Mall" width="220" height="75" loading="lazy"></div>
+            <h3>Produkte të përditshme për shtëpinë në një dyqan</h3>
+            <p>Produkte për kuzhinë, pastrim, kopsht dhe teknikë. Klientët porosisin në dyqan ose shkruajnë në Facebook.</p>
+            <div class="shop__links"><a class="link" href="https://capitalmall.shop/" target="_blank" rel="noopener">Vizitoni capitalmall.shop</a></div>
+            <dl class="shop__facts"><div><dt>Kategori</dt><dd>12</dd></div><div><dt>Gjuhët</dt><dd>Maqedonisht, shqip</dd></div><div><dt>Pagesa</dt><dd>Në dorëzim</dd></div></dl>
+          </div>
+          <a class="panel span-6 start-7" href="https://capitalmall.shop/" target="_blank" rel="noopener" tabindex="-1" aria-label="Faqja kryesore e Capital Mall: dymbëdhjetë foto kategorish, pastaj produktet më të shitura me çmimet e tyre" data-fx="silk-folds" data-fx-seed="42" data-fx-palette='{"bg":"#d3dcc0","surface":"#e2e9d3","ink":"#232b1c","accent":"#7f9a45"}'>
+            <div class="stage">
+              <div class="at-corner to-edge" style="--ax:40px;--ay:32px;width:calc(100% + 24px)">
+                <div class="ui shop-win">
+                  <div class="shop-win__bar" aria-hidden="true"><span class="d-win__dots"><i></i><i></i><i></i></span><span class="shop-win__url">capitalmall.shop</span></div>
+                  <div class="shop-win__view"><picture><source media="(max-width: 639px)" srcset="assets/work/capital-phone-620.webp 620w, assets/work/capital-phone-780.webp 780w" sizes="calc(100vw - 80px)" width="780" height="1688"><img src="assets/work/capital-800.webp" srcset="assets/work/capital-800.webp 800w, assets/work/capital-1600.webp 1600w" sizes="(min-width: 1024px) 652px, (min-width: 768px) 480px, 92vw" width="800" height="1333" decoding="async" alt="" loading="lazy"></picture></div>
+                </div>
+              </div>
+              <div class="at-over shop-phone" style="--bx:32px;--by:-132px"><img src="assets/work/capital-phone-300.webp" width="300" height="649" decoding="async" alt="" loading="lazy"></div>
+            </div>
+          </a>
+        </article>
+        <article class="grid grid--top shop">
+          <div class="span-5 shop__text">
+            <div class="shop__brand"><img class="shop__logo shop__logo--casa" src="assets/work/casa-logo.png" alt="Casa Decor" width="86" height="88" loading="lazy"></div>
+            <h3>Dyqan panelesh muri me pamje në dhomë</h3>
+            <p>Blerësit zgjedhin teksturën dhe e shohin në dhomë ose nga afër para se të porosisin.</p>
+            <div class="shop__links"><a class="link" href="https://casadecor.mk/" target="_blank" rel="noopener">Vizitoni casadecor.mk</a></div>
+            <dl class="shop__facts"><div><dt>Materialet</dt><dd>WPC, panele 3D, gur</dd></div><div><dt>Përmasat</dt><dd>Sipas masës, me kërkesë</dd></div><div><dt>Gjuhët</dt><dd>Maqedonisht, shqip, anglisht</dd></div></dl>
+          </div>
+          <a class="panel span-6 start-7" href="https://casadecor.mk/" target="_blank" rel="noopener" tabindex="-1" aria-label="Faqja kryesore e Casa Decor: një dhomë ndenjjeje me panele druri në mur, pastaj panelet sipas materialit" data-fx="silk-folds" data-fx-seed="43" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
+            <div class="stage">
+              <div class="at-corner to-edge" style="--ax:40px;--ay:32px;width:calc(100% + 24px)">
+                <div class="ui shop-win">
+                  <div class="shop-win__bar" aria-hidden="true"><span class="d-win__dots"><i></i><i></i><i></i></span><span class="shop-win__url">casadecor.mk</span></div>
+                  <div class="shop-win__view"><picture><source media="(max-width: 639px)" srcset="assets/work/casa-phone-620.webp 620w, assets/work/casa-phone-780.webp 780w" sizes="calc(100vw - 80px)" width="780" height="1688"><img src="assets/work/casa-800.webp" srcset="assets/work/casa-800.webp 800w, assets/work/casa-1600.webp 1600w" sizes="(min-width: 1024px) 652px, (min-width: 768px) 480px, 92vw" width="800" height="1333" decoding="async" alt="" loading="lazy"></picture></div>
+                </div>
+              </div>
+              <div class="at-over shop-phone" style="--bx:32px;--by:-132px"><img src="assets/work/casa-phone-300.webp" width="300" height="649" decoding="async" alt="" loading="lazy"></div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section g2" id="automations" aria-labelledby="automations-h">
     <div class="wrap">
       <div class="group">
@@ -355,12 +499,12 @@
                 <div class="ui ui-files" data-ui="files" data-reading="Po lexohet fatura {n} nga {total}">
                   <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 fatura të regjistruara</span></div>
                   <ul class="ui-files__grid">
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt=""></span><span class="ui-file__name">Fatura 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt=""></span><span class="ui-file__name">Faturë karburanti</span><span class="ui-file__kind">Foto nga WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt=""></span><span class="ui-file__name">Fatura e telefonit, nëntor</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt=""></span><span class="ui-file__name">Qiraja e zyrës, dhjetor.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt=""></span><span class="ui-file__name">Toner printeri</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt=""></span><span class="ui-file__name">Libri kontabël 2026.xlsx</span><span class="ui-file__kind">Excel, u shtuan 6 rreshta</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Fatura 2041.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Faturë karburanti</span><span class="ui-file__kind">Foto nga WhatsApp</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Fatura e telefonit, nëntor</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Qiraja e zyrës, dhjetor.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="gmail" src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Toner printeri</span><span class="ui-file__kind">Shtojcë në Gmail</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Libri kontabël 2026.xlsx</span><span class="ui-file__kind">Excel, u shtuan 6 rreshta</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
                   </ul>
                 </div>
               </div></div>
@@ -516,10 +660,10 @@
               <div class="ui ui-panel ui-apps" data-ui="integrations">
                 <div class="ui-head"><div class="ui-title">Ku punon</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 të lidhura</div></div>
                 <ul class="ui-apps__list">
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">U përgjigjet mesazheve të klientëve</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
-                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Dërgon kujtesa për takimet</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Shkruan shifrat ditore</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ju njofton për çdo ekzekutim</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">WhatsApp</span><span class="ui-app__sub">U përgjigjet mesazheve të klientëve</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="si:viber" src="assets/icons/viber.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Viber</span><span class="ui-app__sub">Dërgon kujtesa për takimet</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="google-sheets" src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Shkruan shifrat ditore</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="telegram" src="assets/icons/telegram.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Ju njofton për çdo ekzekutim</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">E lidhur</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Lidh</span></button></span></li>
                 </ul>
               </div>
             </div></div>
@@ -693,7 +837,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Nexa</a>
           <p class="footer__lede">Sisteme me AI që e bëjnë punën e përsëritur.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Projektet</h3><ul><li><a href="#portal">Portal lajmesh</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projektet</h3><ul><li><a href="#shops">Dyqane online</a></li><li><a href="#portal">Portal lajmesh</a></li><li><a href="#montazhi">Montazhi</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Automatizimet</h3><ul><li><a href="#automations">Automatizimet</a></li><li><a href="#process">Procesi</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Kufijtë</h3><ul><li><a href="#guardrails">Kufijtë</a></li><li><a href="#faq">Pyetjet</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Gjuha</h3><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="mk.html" hreflang="mk" lang="mk">Македонски</a></li></ul></div>
