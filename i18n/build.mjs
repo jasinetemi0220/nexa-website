@@ -25,6 +25,8 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 function build(lang) {
   const dict = JSON.parse(fs.readFileSync(new URL(`${lang}.json`, import.meta.url), 'utf8'));
   let h = src.replace('<html lang="en"', `<html lang="${lang}"`);
+  // the page's own address (the domain itself is set once, in index.html)
+  h = h.replace(/(<link rel="canonical" href="|<meta property="og:url" content=")([^"]+)"/g, `$1$2${lang}.html"`);
   for (const [a, b] of [...(dict.head || []), ...(dict.html || [])]) {
     if (!h.includes(a)) throw new Error(`${lang}: html pair matches nothing: ${a.slice(0, 80)}`);
     h = h.split(a).join(b);
