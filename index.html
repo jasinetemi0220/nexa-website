@@ -130,6 +130,11 @@
   #automations .panel { --p-h: 300px; }
   #process .panel { --p-h: 400px; }
   @media (max-width: 639px) { #automations .panel, #process .panel { --p-h: 168px; } }
+  /* from a tablet to a small laptop each half is as tall as what it holds: no half stretches to match the longer one */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    :is(#automations, #process, #montazhi) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); align-content: start; }
+    main > :is(#montazhi, #faq).section { min-height: 0; }
+  }
 
   /* Montazhi: the chat beside the vertical preview and its timeline, one light window on the lit frame */
   .mz { margin-top: var(--s-7); }
