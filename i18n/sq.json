@@ -35,6 +35,14 @@
   [
    "</body>",
    "<script>(()=>{const L={'Pause animation':'Ndal animacionin','Play animation':'Luaj animacionin'};const f=b=>{const a=b.getAttribute('aria-label');if(L[a]){b.setAttribute('aria-label',L[a]);b.title=L[a];}};new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.classList&&m.target.classList.contains('loop-pause'))f(m.target);}else for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList.contains('loop-pause'))f(n);n.querySelectorAll('.loop-pause').forEach(f);}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});})();</script>\n</body>"
+  ],
+  [
+   "<p class=\"connect__note muted\">By signing up you accept the <a href=\"terms.html\">terms</a> and the <a href=\"privacy.html\">privacy policy</a>.</p>",
+   "<p class=\"connect__note muted\">Me regjistrimin pranoni <a href=\"terms.html#sq\">kushtet</a> dhe <a href=\"privacy.html#sq\">politikën e privatësisë</a>.</p>"
+  ],
+  [
+   "<a href=\"privacy.html\">Privacy</a> &middot; <a href=\"terms.html\">Terms</a> &middot; <a href=\"data-deletion.html\">Data deletion</a>",
+   "<a href=\"privacy.html#sq\">Privatësia</a> &middot; <a href=\"terms.html#sq\">Kushtet</a> &middot; <a href=\"data-deletion.html#sq\">Fshirja e të dhënave</a>"
   ]
  ],
  "text": {
@@ -451,14 +459,18 @@
   "Matched the photo: ceramic vase, 24 cm, 3 blue in stock": "Fotoja u njoh: vazo qeramike, 24 cm, 3 blu në stok",
   "Draft · Macedonian": "Skicë · maqedonisht",
   "Connect your shop in three steps.": "Lidhni dyqanin në tre hapa.",
-  "No passwords or keys to copy, and your staff can step into any chat.": "Pa fjalëkalime apo çelësa për të kopjuar, dhe stafi juaj mund të hyjë në çdo bisedë.",
   "Connect Facebook and Instagram": "Lidhni Facebook dhe Instagram",
-  "Log in with Facebook and pick your Page and Instagram account. Nexa starts reading new messages from there.": "Hyni me Facebook dhe zgjidhni faqen dhe llogarinë tuaj të Instagram. Nexa fillon të lexojë mesazhet e reja prej andej.",
   "Add your products": "Shtoni produktet",
-  "Upload photos with names and prices, or send us your product list. Nexa learns to match the photos customers send.": "Ngarkoni foto me emra dhe çmime, ose na dërgoni listën e produkteve. Nexa mëson të njohë fotot që dërgojnë blerësit.",
-  "Set delivery and turn it on": "Vendosni dërgesën dhe aktivizojeni",
-  "Enter delivery prices by town and your working hours, try it in a test chat, then switch it on.": "Shkruani çmimet e dërgesës sipas qytetit dhe orarin e punës, provojeni në një bisedë provë, pastaj aktivizojeni.",
-  "Ask to connect your shop": "Kërkoni të lidhni dyqanin"
+  "Connect with Facebook": "Lidhuni me Facebook",
+  "The first 14 days are free, and your staff can step into any chat.": "14 ditët e para janë falas, dhe stafi juaj mund të hyjë në çdo bisedë.",
+  "Sign up": "Regjistrohuni",
+  "Press Connect with Facebook and create your shop’s account with its name, your email and a password.": "Shtypni Lidhuni me Facebook dhe krijoni llogarinë e dyqanit me emrin e tij, email-in tuaj dhe një fjalëkalim.",
+  "In the dashboard, log in with Facebook and pick your Page and Instagram account. Nexa starts reading new messages from there.": "Në panel, hyni me Facebook dhe zgjidhni faqen dhe llogarinë tuaj të Instagram. Nexa fillon të lexojë mesazhet e reja prej andej.",
+  "Add your products and try it": "Shtoni produktet dhe provojeni",
+  "Add products with photos and prices, and delivery by town. Nexa first writes drafts only; we switch the answers on together with you.": "Shtoni produkte me foto dhe çmime, dhe dërgesën sipas qytetit. Nexa fillimisht shkruan vetëm skica; përgjigjet i aktivizojmë bashkë me ju.",
+  "Log in": "Hyni",
+  "Terms": "Kushtet",
+  "Data deletion": "Fshirja e të dhënave"
  },
  "head": [
   [

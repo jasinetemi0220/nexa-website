@@ -62,3 +62,10 @@
 .hero--centred h1 { max-width: 20ch; }
 /* the shops' three steps, then their button under the cards */
 #connect .grid + .btn-row { margin-top: var(--s-7); }
+/* Connect with Facebook: Facebook's blue, our own simple chat icon (no Meta logo) */
+.btn--fb { background: #0866ff; color: #ffffff; }
+.btn--fb:hover { background: #0757d9; }
+.btn--fb:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn__icon { width: 1.15em; height: 1.15em; flex: none; }
+#connect .connect__note { margin-top: var(--s-4); font-size: var(--t-small); }
+#connect .connect__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

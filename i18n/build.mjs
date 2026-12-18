@@ -21,7 +21,9 @@ const KEEP = new Set(['Nexa', 'Montazhi', 'SQ', 'MK', 'Arta K.', '· WhatsApp', 
   // the client shops' names and addresses
   'STOP 79', 'Capital Mall', 'Casa Decor', 'STOP 79, Capital Mall, Casa Decor', 'stop79.mk', 'capitalmall.shop', 'casadecor.mk', 'Montazhi /', '55 s', '23 s', '4 GB', '&copy; 2026 Nexa &nbsp;', 'Invoice 2041.pdf',
   // app names in the ideas' diagrams
-  'Booking.com', 'Airbnb', 'Instagram', 'Facebook', 'HubSpot', 'Google Calendar']);
+  'Booking.com', 'Airbnb', 'Instagram', 'Facebook', 'HubSpot', 'Google Calendar',
+  // pieces of the sign-up note and the footer's legal links, translated whole in the html pairs (they also match CSS comments and links)
+  'terms', 'and the', '&middot;']);
 
 // the keys of a diagram's spec that hold words
 const WORDS = ['label', 'sub', 'meta', 'alt', 'group'];
