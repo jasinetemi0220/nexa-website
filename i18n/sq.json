@@ -1,8 +1,8 @@
 {
  "html": [
   [
-   "title=\"Македонски\">MK</a>\n      <a class=\"btn btn--primary\" href=\"#audit\">Book a time audit</a>",
-   "title=\"Македонски\">MK</a>\n      <a class=\"btn btn--primary\" href=\"#audit\"><span class=\"cta-long\">Rezervoni një analizë të kohës</span><span class=\"cta-short\">Rezervoni analizën</span></a>"
+   "title=\"Македонски\">MK</a>\n      <a class=\"btn btn--primary\" href=\"#connect\">Connect your shop</a>",
+   "title=\"Македонски\">MK</a>\n      <a class=\"btn btn--primary\" href=\"#connect\"><span class=\"cta-long\">Lidhni dyqanin tuaj</span><span class=\"cta-short\">Lidhni dyqanin</span></a>"
   ],
   [
    "<a class=\"nav__link\" href=\"sq.html\" hreflang=\"sq\" lang=\"sq\" title=\"Shqip\">SQ</a>",
@@ -438,7 +438,27 @@
   "9. Water works close one lane of the ring road until Friday.": "9. Një korsi e unazës mbetet e mbyllur deri të premten për shkak të punimeve në ujësjellës.",
   "Flu vaccines arrive": "Mbërrijnë vaksinat e gripit",
   "City library opens on Sundays": "Biblioteka hapet edhe të dielën",
-  "Ski season starts": "Nis sezoni i skijimit"
+  "Ski season starts": "Nis sezoni i skijimit",
+  "Connect your shop": "Lidhni dyqanin",
+  "For shops": "Për dyqane",
+  "Nexa answers your shop’s messages and takes the order": "Nexa u përgjigjet mesazheve të dyqanit tuaj dhe merr porosinë",
+  "A customer sends a photo on Instagram or Facebook. Nexa finds the product, replies in Macedonian, Albanian or English, and writes down the order with the address and cash on delivery.": "Një blerës dërgon një foto në Instagram ose Facebook. Nexa gjen produktin, përgjigjet në maqedonisht, shqip ose anglisht dhe shënon porosinë me adresën dhe pagesën në dorëzim.",
+  "Nexa matching a customer’s photo on Instagram at 21:47 to a vase in stock and drafting a Macedonian reply with the price, waiting for Send or Edit": "Nexa njeh foton e një blerësi në Instagram në 21:47 si një vazo në stok dhe shkruan një përgjigje në maqedonisht me çmimin, në pritje të Dërgo ose Ndrysho",
+  "Home goods shop · inbox": "Dyqan për shtëpinë · mesazhet",
+  "Photo · Дали ја имате во сина?": "Foto · Дали ја имате во сина?",
+  "Answered by Nexa · order for Bitola": "U përgjigj Nexa · porosi për Manastir",
+  "Photo: a ceramic vase · Дали ја имате оваа ваза во сина боја?": "Foto: një vazo qeramike · Дали ја имате оваа ваза во сина боја?",
+  "Matched the photo: ceramic vase, 24 cm, 3 blue in stock": "Fotoja u njoh: vazo qeramike, 24 cm, 3 blu në stok",
+  "Draft · Macedonian": "Skicë · maqedonisht",
+  "Connect your shop in three steps.": "Lidhni dyqanin në tre hapa.",
+  "No passwords or keys to copy, and your staff can step into any chat.": "Pa fjalëkalime apo çelësa për të kopjuar, dhe stafi juaj mund të hyjë në çdo bisedë.",
+  "Connect Facebook and Instagram": "Lidhni Facebook dhe Instagram",
+  "Log in with Facebook and pick your Page and Instagram account. Nexa starts reading new messages from there.": "Hyni me Facebook dhe zgjidhni faqen dhe llogarinë tuaj të Instagram. Nexa fillon të lexojë mesazhet e reja prej andej.",
+  "Add your products": "Shtoni produktet",
+  "Upload photos with names and prices, or send us your product list. Nexa learns to match the photos customers send.": "Ngarkoni foto me emra dhe çmime, ose na dërgoni listën e produkteve. Nexa mëson të njohë fotot që dërgojnë blerësit.",
+  "Set delivery and turn it on": "Vendosni dërgesën dhe aktivizojeni",
+  "Enter delivery prices by town and your working hours, try it in a test chat, then switch it on.": "Shkruani çmimet e dërgesës sipas qytetit dhe orarin e punës, provojeni në një bisedë provë, pastaj aktivizojeni.",
+  "Ask to connect your shop": "Kërkoni të lidhni dyqanin"
  },
  "head": [
   [
