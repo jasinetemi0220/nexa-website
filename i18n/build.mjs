@@ -4,7 +4,7 @@
 //   "html": [[englishHtml, translatedHtml], ...]  raw replacements, applied first (links, markup with inline tags)
 //   "text": { "English text": "translation", ... }  whole text nodes and translatable attributes
 //   "head": [[englishHtml, translatedHtml], ...]  optional raw replacements in <head> (fonts)
-// It also copies the front page's bar and footer into privacy.html and credits.html.
+// It also copies the front page's bar and footer into privacy.html, terms.html, data-deletion.html and credits.html.
 // The script fails on an html pair that matches nothing, and lists every English string left untranslated
 // that is not on the KEEP list (names, numbers and the sample messages that stay in their own language).
 import fs from 'node:fs';
@@ -77,8 +77,8 @@ function build(lang) {
 
 for (const lang of process.argv.slice(2).length ? process.argv.slice(2) : ['sq', 'mk']) build(lang);
 
-// privacy.html and credits.html carry the front page's bar and footer, their links pointing back to it
-for (const page of ['privacy.html', 'credits.html']) {
+// the legal pages and credits.html carry the front page's bar and footer, their links pointing back to it
+for (const page of ['privacy.html', 'terms.html', 'data-deletion.html', 'credits.html']) {
   const file = new URL(page, root);
   let h = fs.readFileSync(file, 'utf8');
   for (const [open, close] of [['<header class="nav', '</header>'], ['<footer', '</footer>']]) {
@@ -88,4 +88,4 @@ for (const page of ['privacy.html', 'credits.html']) {
   }
   fs.writeFileSync(file, h);
 }
-console.log('privacy.html, credits.html: bar and footer as on the front page');
+console.log('privacy.html, terms.html, data-deletion.html, credits.html: bar and footer as on the front page');

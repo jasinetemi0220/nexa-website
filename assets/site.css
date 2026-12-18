@@ -69,3 +69,19 @@
 .btn__icon { width: 1.15em; height: 1.15em; flex: none; }
 #connect .connect__note { margin-top: var(--s-4); font-size: var(--t-small); }
 #connect .connect__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* the legal pages (privacy, terms, data deletion): one column, English, Albanian and Macedonian one after another */
+.legal { max-width: 72ch; margin-inline: auto; padding: calc(var(--nav) + var(--s-7)) var(--s-5) var(--s-9); }
+.legal h1 { font-size: var(--t-h2); margin-top: var(--s-5); }
+.legal__langs { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2); color: var(--muted); }
+.legal__lang { margin-top: var(--s-8); }
+.legal__lang + .legal__lang { padding-top: var(--s-8); border-top: 1px solid var(--line); }
+.legal__lang > .muted { margin-top: var(--s-2); }
+.legal h3 { font-size: 20px; margin-top: var(--s-6); margin-bottom: var(--s-2); }
+.legal p, .legal li { line-height: 1.6; }
+.legal p + p, .legal p + ul, .legal ul + p, .legal ol + p { margin-top: var(--s-3); }
+.legal ul { list-style: disc; padding-left: 1.25em; }
+.legal ol { list-style: decimal; padding-left: 1.25em; }
+.legal li + li { margin-top: var(--s-2); }
+.legal :is(p, li, nav) a:not(.link) { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.legal :is(p, li, nav) a:not(.link):hover { text-decoration-color: currentColor; }
+.legal__lang { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
