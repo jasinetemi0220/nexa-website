@@ -56,3 +56,9 @@
 .card--row > .step-num { margin-bottom: var(--s-3); }
 /* the close and its links fit one 900px screen together */
 @media (min-width: 1280px) { footer.closing > .wrap { row-gap: 56px; } .closing__links { gap: var(--s-6); } }
+/* the hero reads from the left line like every other section: words, then the two buttons under them */
+.hero--centred .hero__c { justify-items: start; text-align: left; margin-inline: 0; }
+.hero--centred .btn-row { justify-content: flex-start; }
+.hero--centred h1 { max-width: 20ch; }
+/* the shops' three steps, then their button under the cards */
+#connect .grid + .btn-row { margin-top: var(--s-7); }
