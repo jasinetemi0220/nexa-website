@@ -57,6 +57,14 @@
   [
    "</body>",
    "<script>(()=>{const L={'Pause animation':'Паузирај ја анимацијата','Play animation':'Пушти ја анимацијата'};const f=b=>{const a=b.getAttribute('aria-label');if(L[a]){b.setAttribute('aria-label',L[a]);b.title=L[a];}};new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.classList&&m.target.classList.contains('loop-pause'))f(m.target);}else for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList.contains('loop-pause'))f(n);n.querySelectorAll('.loop-pause').forEach(f);}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});})();</script>\n</body>"
+  ],
+  [
+   "<p class=\"connect__note muted\">By signing up you accept the <a href=\"terms.html\">terms</a> and the <a href=\"privacy.html\">privacy policy</a>.</p>",
+   "<p class=\"connect__note muted\">Со регистрацијата ги прифаќате <a href=\"terms.html#mk\">условите</a> и <a href=\"privacy.html#mk\">политиката за приватност</a>.</p>"
+  ],
+  [
+   "<a href=\"privacy.html\">Privacy</a> &middot; <a href=\"terms.html\">Terms</a> &middot; <a href=\"data-deletion.html\">Data deletion</a>",
+   "<a href=\"privacy.html#mk\">Приватност</a> &middot; <a href=\"terms.html#mk\">Услови</a> &middot; <a href=\"data-deletion.html#mk\">Бришење на податоци</a>"
   ]
  ],
  "text": {
@@ -474,13 +482,17 @@
   "Matched the photo: ceramic vase, 24 cm, 3 blue in stock": "Фотографијата е препознаена: керамичка ваза, 24 cm, 3 сини на залиха",
   "Draft · Macedonian": "Нацрт · македонски",
   "Connect your shop in three steps.": "Поврзете ја продавницата во три чекори.",
-  "No passwords or keys to copy, and your staff can step into any chat.": "Без лозинки и клучеви за копирање, а вашиот тим може да влезе во секој разговор.",
   "Connect Facebook and Instagram": "Поврзете Facebook и Instagram",
-  "Log in with Facebook and pick your Page and Instagram account. Nexa starts reading new messages from there.": "Најавете се со Facebook и изберете ја вашата страница и Instagram профилот. Nexa почнува да ги чита новите пораки од таму.",
   "Add your products": "Додајте ги производите",
-  "Upload photos with names and prices, or send us your product list. Nexa learns to match the photos customers send.": "Прикачете фотографии со имиња и цени или испратете ни ја листата на производи. Nexa учи да ги препознава фотографиите што ги праќаат купувачите.",
-  "Set delivery and turn it on": "Поставете достава и вклучете го",
-  "Enter delivery prices by town and your working hours, try it in a test chat, then switch it on.": "Внесете ги цените за достава по град и работното време, пробајте го во тест разговор, па вклучете го.",
-  "Ask to connect your shop": "Побарајте поврзување на продавницата"
+  "Connect with Facebook": "Поврзете се со Facebook",
+  "The first 14 days are free, and your staff can step into any chat.": "Првите 14 дена се бесплатни, а вашиот тим може да влезе во секој разговор.",
+  "Sign up": "Регистрирајте се",
+  "Press Connect with Facebook and create your shop’s account with its name, your email and a password.": "Притиснете Поврзете се со Facebook и направете профил за продавницата со нејзиното име, вашата е-пошта и лозинка.",
+  "In the dashboard, log in with Facebook and pick your Page and Instagram account. Nexa starts reading new messages from there.": "Во контролната табла, најавете се со Facebook и изберете ја вашата страница и Instagram профилот. Nexa почнува да ги чита новите пораки од таму.",
+  "Add your products and try it": "Додајте ги производите и пробајте",
+  "Add products with photos and prices, and delivery by town. Nexa first writes drafts only; we switch the answers on together with you.": "Додајте производи со фотографии и цени, и достава по град. Nexa најпрвин пишува само нацрти; одговорите ги вклучуваме заедно со вас.",
+  "Log in": "Најавете се",
+  "Terms": "Услови",
+  "Data deletion": "Бришење на податоци"
  }
 }
